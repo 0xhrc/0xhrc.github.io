@@ -1,0 +1,173 @@
+---
+import { PLAYLIST } from '../config/playlist';
+import { withBase } from '../config/site';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const firstTrack = PLAYLIST[0];
+const firstCover = firstTrack?.cover ? withBase(firstTrack.cover) : null;
+---
+
+<section class="player-card" data-heretic-player aria-label="Music player">
+  <div class="player-head">
+    <div class="player-track-wrap">
+      <img
+        class="player-cover"
+        data-field="cover"
+        src={firstCover ?? ''}
+        alt=""
+        width="34"
+        height="34"
+        hidden={!firstCover}
+      />
+      <div class="player-meta">
+        <b class="player-title" data-field="title">
+          {firstTrack ? `${firstTrack.artist} / ${firstTrack.title}` : 'NO TRACK LOADED'}
+        </b>
+        <div class="player-sub">
+          <span data-field="counter">
+            {PLAYLIST.length > 0 ? `01 / ${String(PLAYLIST.length).padStart(2, '0')}` : '00 / 00'}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span data-field="loop-tag">LOOP: 1</span>
+          {!compact && firstTrack?.license && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span class="player-license" data-field="license">{firstTrack.license}</span>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+    <canvas
+      class="player-vis"
+      data-player-visualizer
+      width="88"
+      height="24"
+      aria-hidden="true"
+    ></canvas>
+  </div>
+
+  <div class="player-seek-row">
+    <input
+      class="player-seek"
+      data-control="seek"
+      type="range"
+      min="0"
+      max="100"
+      step="0.1"
+      value="0"
+      aria-label="Playback position"
+    />
+    <span class="player-clock" data-field="clock">00:00 / 00:00</span>
+  </div>
+
+  <div class="player-controls">
+    <div class="player-transport">
+      <button class="p-btn" type="button" data-action="prev" aria-label="Previous track" title="Previous track">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+        </svg>
+      </button>
+
+      <button class="p-btn primary" type="button" data-action="play" aria-label="Play music" aria-pressed="false">
+        <svg viewBox="0 0 24 24" data-icon="play" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5z" />
+        </svg>
+        <svg viewBox="0 0 24 24" data-icon="pause" style="display:none" aria-hidden="true">
+          <path d="M7 5h4v14H7zm6 0h4v14h-4z" />
+        </svg>
+      </button>
+
+      <button class="p-btn" type="button" data-action="next" aria-label="Next track" title="Next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+        </svg>
+      </button>
+
+      <button
+        class="p-btn stroke-icon is-active"
+        type="button"
+        data-action="loop"
+        aria-label="Loop track"
+        aria-pressed="true"
+        title="Loop mode"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 2l4 4-4 4" />
+          <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+          <path d="M7 22l-4-4 4-4" />
+          <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+        </svg>
+      </button>
+
+      {!compact && (
+        <button
+          class="p-btn stroke-icon"
+          type="button"
+          data-action="playlist"
+          aria-label="Toggle playlist"
+          aria-expanded="false"
+          title="Playlist"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+      )}
+    </div>
+
+    <div class="player-right">
+      <button
+        class="p-btn stroke-icon"
+        type="button"
+        data-action="mute"
+        aria-label="Mute audio"
+        aria-pressed="false"
+        title="Mute / Unmute"
+      >
+        <svg viewBox="0 0 24 24" data-icon="vol-on" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M18.5 6a8.5 8.5 0 0 1 0 12" />
+        </svg>
+        <svg viewBox="0 0 24 24" data-icon="vol-off" style="display:none" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+          <path d="m16 9 5 6m0-6-5 6" />
+        </svg>
+      </button>
+
+      <div class="player-vol-wrap">
+        <input
+          class="player-vol"
+          data-control="volume"
+          type="range"
+          min="0"
+          max="100"
+          value="30"
+          aria-label="Volume"
+        />
+      </div>
+    </div>
+  </div>
+
+  {!compact && (
+    <div class="player-playlist" data-playlist-drawer hidden>
+      {PLAYLIST.map((track, idx) => (
+        <button
+          type="button"
+          class:list={['playlist-item', idx === 0 && 'is-current']}
+          data-track-index={idx}
+        >
+          <span>{String(idx + 1).padStart(2, '0')} · {track.artist} / {track.title}</span>
+          <span>{track.note ?? 'MP3'}</span>
+        </button>
+      ))}
+    </div>
+  )}
+
+  <p class="status" data-field="notice" role="status" aria-live="polite"></p>
+</section>

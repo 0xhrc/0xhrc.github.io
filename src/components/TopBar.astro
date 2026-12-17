@@ -1,0 +1,42 @@
+---
+import { SITE, withBase } from '../config/site';
+
+interface Props {
+  activeRoute: 'home' | 'setup' | 'configs';
+}
+
+const { activeRoute } = Astro.props;
+---
+
+<header class="top" id="topbar">
+  <a class="top-brand" href={withBase('')} aria-label="0xHRC Home">
+    <span>⚚ {SITE.brand}</span>
+  </a>
+
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a href={withBase('')} aria-current={activeRoute === 'home' ? 'page' : undefined}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 4 10v10h5.5v-6h5v6H20V10Z" />
+      </svg>
+      <span>HOME</span>
+    </a>
+    <a href={withBase('setup/')} aria-current={activeRoute === 'setup' ? 'page' : undefined}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+      <span>SETUP</span>
+    </a>
+    <a href={withBase('configs/')} aria-current={activeRoute === 'configs' ? 'page' : undefined}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="7" />
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+      </svg>
+      <span>CONFIGS</span>
+    </a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="top-btn" id="entryOpen" type="button">SOUND / ENTRY</button>
+  </div>
+</header>

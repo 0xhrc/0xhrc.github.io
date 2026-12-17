@@ -1,0 +1,22 @@
+{
+  "name": "heretic-identity",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "0xHRC — Fallen Angel Digital Identity Platform",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.9.3"
+  }
+}

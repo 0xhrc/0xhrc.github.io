@@ -1,0 +1,20 @@
+---
+import { ENTRY_OVERLAY } from '../config/site';
+---
+
+<div
+  class="entry"
+  id="entry"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="entrytitle"
+  transition:persist="heretic-entry-overlay"
+>
+  <div>
+    <p class="orn">{ENTRY_OVERLAY.ornament}</p>
+    <h2 id="entrytitle">{ENTRY_OVERLAY.title}</h2>
+    <p>{ENTRY_OVERLAY.subtitle}</p>
+    <button id="sound" type="button">{ENTRY_OVERLAY.enterWithSound}</button>
+    <button class="quiet" id="silent" type="button">{ENTRY_OVERLAY.enterSilently}</button>
+  </div>
+</div>

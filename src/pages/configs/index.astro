@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../../config/site';
+import { COMPETITIVE_CONFIG, computeEdpi } from '../../config/configs';
+
+const cfg = COMPETITIVE_CONFIG;
+const edpi = computeEdpi(cfg.mouse.dpi, cfg.mouse.sensitivity);
+const cfgDownloadUrl =
+  cfg.cfgDownload.reviewed && cfg.cfgDownload.filePath
+    ? withBase(cfg.cfgDownload.filePath)
+    : null;
+---
+
+<BaseLayout
+  activeRoute="configs"
+  title={`Competitive Settings — ${SITE.title}`}
+  description="0xHRC Counter-Strike 2 competitive settings — resolution, aspect ratio, sensitivity, DPI, eDPI, crosshair, viewmodel, graphics, launch options and reviewed CFG."
+  showDockedPlayer={true}
+>
+  <main class="page-shell" id="main">
+    <section class="page-header">
+      <div>
+        <p class="page-eyebrow">0xHRC / {cfg.game.toUpperCase()}</p>
+        <h1 class="page-title">Competitive Settings</h1>
+        <p class="page-lead">
+          Structured telemetry for in-game display, mouse input, crosshair, viewmodel, graphics, and launch options. Unknown values remain unpopulated until verified.
+        </p>
+      </div>
+      <div class="page-badge">
+        <span class="dot" aria-hidden="true"></span>
+        <span>{cfg.lastUpdated ? `UPDATED: ${cfg.lastUpdated}` : 'STATUS: SCHEMA READY'}</span>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Core competitive metrics">
+      <article class="metric-card">
+        <div class="metric-label">Resolution</div>
+        <div class:list={['metric-value', !cfg.video.resolution && 'is-empty']}>
+          {cfg.video.resolution ?? 'Pending'}
+        </div>
+        <div class="metric-hint">
+          {cfg.video.refreshRateHz ? `${cfg.video.refreshRateHz} Hz` : 'Display output'}
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-label">Aspect Ratio</div>
+        <div class:list={['metric-value', !cfg.video.aspectRatio && 'is-empty']}>
+          {cfg.video.aspectRatio ?? 'Pending'}
+        </div>
+        <div class="metric-hint">
+          {cfg.video.scalingMode ?? 'Scaling mode'}
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-label">DPI</div>
+        <div class:list={['metric-value', cfg.mouse.dpi === null && 'is-empty']}>
+          {cfg.mouse.dpi ?? 'Pending'}
+        </div>
+        <div class="metric-hint">
+          {cfg.mouse.pollingRateHz ? `${cfg.mouse.pollingRateHz} Hz polling` : 'Sensor sensitivity'}
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-label">Sensitivity</div>
+        <div class:list={['metric-value', cfg.mouse.sensitivity === null && 'is-empty']}>
+          {cfg.mouse.sensitivity ?? 'Pending'}
+        </div>
+        <div class="metric-hint">
+          {cfg.mouse.zoomSensitivity !== null ? `Zoom: ${cfg.mouse.zoomSensitivity}` : 'In-game sensitivity'}
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-label">eDPI</div>
+        <div class:list={['metric-value', edpi === null && 'is-empty']}>
+          {edpi ?? '—'}
+        </div>
+        <div class="metric-hint">Auto-calculated (DPI × Sens)</div>
+      </article>
+    </section>
+
+    <section class="config-layout" aria-label="Crosshair, viewmodel, and launch options">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Crosshair</h2>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target={cfg.crosshair.shareCode ?? cfg.crosshair.consoleCommands ?? ''}
+            disabled={!cfg.crosshair.shareCode && !cfg.crosshair.consoleCommands}
+          >
+            COPY
+          </button>
+        </div>
+        <pre class:list={['code-block', !cfg.crosshair.shareCode && !cfg.crosshair.consoleCommands && 'is-empty']}>{
+          cfg.crosshair.shareCode ??
+          cfg.crosshair.consoleCommands ??
+          '// Crosshair share code or console string pending verification.'
+        }</pre>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Viewmodel</h2>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target={cfg.viewmodel.commands ?? ''}
+            disabled={!cfg.viewmodel.commands}
+          >
+            COPY
+          </button>
+        </div>
+        <pre class:list={['code-block', !cfg.viewmodel.commands && 'is-empty']}>{
+          cfg.viewmodel.commands ??
+          '// Viewmodel console commands pending verification.'
+        }</pre>
+      </article>
+
+      <article class="panel panel-full">
+        <div class="panel-head">
+          <h2>Launch Options</h2>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target={cfg.launchOptions ?? ''}
+            disabled={!cfg.launchOptions}
+          >
+            COPY
+          </button>
+        </div>
+        <pre class:list={['code-block', !cfg.launchOptions && 'is-empty']}>{
+          cfg.launchOptions ??
+          '// Steam launch options pending verification.'
+        }</pre>
+      </article>
+
+      <article class="panel panel-full">
+        <div class="panel-head">
+          <h2>Graphics Settings</h2>
+          <span class="pill">ADVANCED VIDEO</span>
+        </div>
+        <div class="graphics-grid">
+          {cfg.graphics.map((entry) => (
+            <div class="graphic-row">
+              <span>{entry.label}</span>
+              <strong class:list={[!entry.value && 'is-empty']}>
+                {entry.value ?? 'Pending'}
+              </strong>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article class="panel panel-full">
+        <div class="cfg-box">
+          <div>
+            <div class="panel-head" style="margin-bottom:4px">
+              <h2>Reviewed CFG Download</h2>
+            </div>
+            <p>{cfg.cfgDownload.notes}</p>
+          </div>
+
+          {cfgDownloadUrl ? (
+            <a class="download-btn" href={cfgDownloadUrl} download={cfg.cfgDownload.fileName}>
+              DOWNLOAD {cfg.cfgDownload.fileName.toUpperCase()}
+            </a>
+          ) : (
+            <span class="download-btn is-disabled" aria-disabled="true">
+              CFG PENDING REVIEW
+            </span>
+          )}
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    function bindCopyButtons() {
+      document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copyTarget;
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            const prev = btn.textContent;
+            btn.textContent = 'COPIED';
+            setTimeout(() => {
+              btn.textContent = prev || 'COPY';
+            }, 1400);
+          } catch {
+            btn.textContent = 'FAILED';
+          }
+        });
+      });
+    }
+
+    document.addEventListener('astro:page-load', bindCopyButtons);
+    bindCopyButtons();
+  </script>
+</BaseLayout>

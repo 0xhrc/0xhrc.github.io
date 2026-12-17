@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SetupIcon from '../../components/SetupIcon.astro';
+import { SITE, withBase } from '../../config/site';
+import { SETUP_ITEMS, SETUP_SECTIONS } from '../../config/setup';
+
+const verifiedCount = SETUP_ITEMS.filter((item) => item.model !== null).length;
+---
+
+<BaseLayout
+  activeRoute="setup"
+  title={`Gaming Setup — ${SITE.title}`}
+  description="0xHRC Gaming Setup — configurable inventory for gaming peripherals and PC hardware specifications."
+  showDockedPlayer={true}
+>
+  <main class="page-shell" id="main">
+    <section class="page-header">
+      <div>
+        <p class="page-eyebrow">0xHRC / HARDWARE INVENTORY</p>
+        <h1 class="page-title">Gaming Setup</h1>
+        <p class="page-lead">
+          Structured catalog for gaming peripherals and core PC specifications. Entries are populated only with verified hardware models and authorized links.
+        </p>
+      </div>
+      <div class="page-badge" aria-label="Hardware publication status">
+        <span class="dot" aria-hidden="true"></span>
+        <span>VERIFIED: {verifiedCount} / {SETUP_ITEMS.length}</span>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="Setup category filter">
+        <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-setup-filter="all">
+          ALL ({SETUP_ITEMS.length})
+        </button>
+        {SETUP_SECTIONS.map((sec) => {
+          const count = SETUP_ITEMS.filter((i) => i.group === sec.id).length;
+          return (
+            <button
+              class="filter-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-setup-filter={sec.id}
+            >
+              {sec.title.toUpperCase()} ({count})
+            </button>
+          );
+        })}
+      </div>
+      <span class="filter-meta">EDITABLE VIA SRC/CONFIG/SETUP.TS</span>
+    </div>
+
+    {SETUP_SECTIONS.map((section) => {
+      const items = SETUP_ITEMS.filter((item) => item.group === section.id);
+      return (
+        <section class="setup-section" data-setup-section={section.id} aria-labelledby={`heading-${section.id}`}>
+          <div class="section-heading">
+            <div>
+              <span>{section.eyebrow}</span>
+              <h2 id={`heading-${section.id}`}>{section.title}</h2>
+            </div>
+            <span>{items.length} CATEGORIES</span>
+          </div>
+
+          <div class="setup-grid">
+            {items.map((item) => {
+              const hasModel = Boolean(item.model);
+              return (
+                <article class="gear-card">
+                  <div class="gear-media">
+                    {item.image ? (
+                      <img
+                        src={withBase(item.image)}
+                        alt={item.imageAlt ?? `${item.category} — ${item.model ?? 'Hardware image'}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <div class="gear-placeholder">
+                        <SetupIcon id={item.icon} />
+                        <span>IMAGE SLOT</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div class="gear-top">
+                    <span class="gear-cat">{item.category}</span>
+                    <span class:list={['pill', hasModel && 'live']}>
+                      {hasModel ? 'VERIFIED' : 'PENDING'}
+                    </span>
+                  </div>
+
+                  <h3 class:list={['gear-model', !hasModel && 'is-empty']}>
+                    {item.model ?? 'Awaiting verified hardware'}
+                  </h3>
+
+                  {item.specs.length > 0 ? (
+                    <ul class="gear-specs">
+                      {item.specs.map((spec) => (
+                        <li>{spec}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="gear-empty-note">
+                      Specifications slot ready. No unverified specs published.
+                    </p>
+                  )}
+
+                  {item.notes && <p class="gear-note">{item.notes}</p>}
+
+                  <div class="gear-foot">
+                    <span>
+                      {item.officialUrl || item.affiliateUrl ? 'LINKS' : 'OFFICIAL / AFFILIATE SLOTS'}
+                    </span>
+                    <div class="gear-actions">
+                      {item.officialUrl && (
+                        <a
+                          class="gear-link secondary"
+                          href={item.officialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item.officialLabel ?? 'Official'} ↗
+                        </a>
+                      )}
+                      {item.affiliateUrl && (
+                        <a
+                          class="gear-link"
+                          href={item.affiliateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                        >
+                          {item.affiliateLabel ?? 'Affiliate'} ↗
+                        </a>
+                      )}
+                      {!item.officialUrl && !item.affiliateUrl && <span>—</span>}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+  </main>
+
+  <script>
+    function bindSetupFilters() {
+      const tabs = document.querySelectorAll<HTMLButtonElement>('[data-setup-filter]');
+      const sections = document.querySelectorAll<HTMLElement>('[data-setup-section]');
+      if (!tabs.length) return;
+
+      tabs.forEach((tab) => {
+        if (tab.dataset.bound) return;
+        tab.dataset.bound = '1';
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.setupFilter || 'all';
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          sections.forEach((sec) => {
+            sec.hidden = target !== 'all' && sec.dataset.setupSection !== target;
+          });
+        });
+      });
+    }
+
+    document.addEventListener('astro:page-load', bindSetupFilters);
+    bindSetupFilters();
+  </script>
+</BaseLayout>

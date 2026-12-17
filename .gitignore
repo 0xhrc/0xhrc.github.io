@@ -1,0 +1,39 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Local collector outputs & diagnostics (never commit)
+.local/
+collector-output/
+diagnostics/
+*.diag.json
+*.diag.txt
+*.raw.json
+
+# Credentials, secrets & environment files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+credentials.*
+
+# Private assets (unreviewed / non-public)
+private-assets/
+public/private/
+public/assets/private/
+public/audio/private/
+
+# Redundant local baselines & backups (preserved locally, excluded from public repo)
+heretic-fallen-angel/
+backups/
+*.bak
+*.backup
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

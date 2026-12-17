@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
+import { SITE, withBase } from '../config/site';
+import { SOCIAL_LINKS, HERETIC_STUDIO } from '../config/socials';
+---
+
+<BaseLayout activeRoute="home" title={SITE.title} description={SITE.description}>
+  <main class="shell" id="main">
+    <article class="card">
+      <p class="eyebrow">{SITE.eyebrow}</p>
+
+      <div class="avatar-wrap">
+        <img
+          class="avatar"
+          src={withBase('assets/avatar.png')}
+          alt="0xHRC avatar"
+          width="96"
+          height="96"
+          decoding="async"
+        />
+      </div>
+
+      <p class="orn">☾ ────── ◈ ────── ☼</p>
+      <h1 class="hero-title">{SITE.handle}</h1>
+      <p class="tag">{SITE.role}</p>
+      <p class="desc">{SITE.subtitle}</p>
+
+      <div class="divider"></div>
+
+      <p class="motto">
+        {SITE.mottoPrimary}<br />
+        <span>{SITE.mottoSecondary}</span>
+      </p>
+
+      <nav class="social" aria-label="Social profiles">
+        {SOCIAL_LINKS.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.ariaLabel}
+          >
+            <SocialIcon id={item.id} />
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="hub-grid" role="navigation" aria-label="Platform sections">
+        <a class="hub-tile" href={withBase('setup/')} aria-label="Gaming Setup — Peripherals and PC specs">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M8 20h8M12 16v4" />
+          </svg>
+          <div>
+            <b>GAMING SETUP</b>
+            <small>Peripherals &amp; PC Specs</small>
+          </div>
+        </a>
+
+        <a class="hub-tile" href={withBase('configs/')} aria-label="Competitive Settings — CS2 Configs">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" />
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+          </svg>
+          <div>
+            <b>CS2 CONFIGS</b>
+            <small>Video, Aim &amp; CFG</small>
+          </div>
+        </a>
+      </div>
+
+      <a
+        class="shop"
+        href={HERETIC_STUDIO.href}
+        rel="noopener noreferrer"
+        target="_blank"
+        aria-label={HERETIC_STUDIO.ariaLabel}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8h16l1 13H3L4 8Zm4 0V6a4 4 0 0 1 8 0v2" />
+        </svg>
+        <div>
+          <b>{HERETIC_STUDIO.name}</b>
+          <small>{HERETIC_STUDIO.tagline}</small>
+          {HERETIC_STUDIO.status === 'coming-soon' && (
+            <span class="soon">{HERETIC_STUDIO.statusLabel}</span>
+          )}
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <MusicPlayer />
+
+      <p class="foot">{SITE.footerBadge}</p>
+    </article>
+  </main>
+</BaseLayout>
