@@ -1,20 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CrosshairPreview from '../../components/CrosshairPreview.astro';
 import { SITE, withBase } from '../../config/site';
 import { COMPETITIVE_CONFIG, computeEdpi } from '../../config/configs';
 
 const cfg = COMPETITIVE_CONFIG;
 const edpi = computeEdpi(cfg.mouse.dpi, cfg.mouse.sensitivity);
+const visibleGraphics = cfg.graphics.filter((entry) => entry.value !== null);
 const cfgDownloadUrl =
   cfg.cfgDownload.reviewed && cfg.cfgDownload.filePath
     ? withBase(cfg.cfgDownload.filePath)
     : null;
+
+const headerSummary = [
+  cfg.video.resolution,
+  cfg.video.refreshRateHz ? `${cfg.video.refreshRateHz} HZ` : null,
+  edpi !== null ? `${edpi} EDPI` : null,
+]
+  .filter(Boolean)
+  .join(' · ');
 ---
 
 <BaseLayout
   activeRoute="configs"
   title={`Competitive Settings — ${SITE.title}`}
-  description="0xHRC Counter-Strike 2 competitive settings — resolution, aspect ratio, sensitivity, DPI, eDPI, crosshair, viewmodel, graphics, launch options and reviewed CFG."
+  description="0xHRC Counter-Strike 2 competitive settings — 1920×1080 @ 280 Hz, 400 DPI, 1.75 sensitivity (700 eDPI), crosshair, viewmodel and graphics settings."
   showDockedPlayer={true}
 >
   <main class="page-shell" id="main">
@@ -23,143 +33,144 @@ const cfgDownloadUrl =
         <p class="page-eyebrow">0xHRC / {cfg.game.toUpperCase()}</p>
         <h1 class="page-title">Competitive Settings</h1>
         <p class="page-lead">
-          Structured telemetry for in-game display, mouse input, crosshair, viewmodel, graphics, and launch options. Unknown values remain unpopulated until verified.
+          Display output, mouse sensitivity telemetry, crosshair parameters, viewmodel, and in-game graphics configuration.
         </p>
       </div>
-      <div class="page-badge">
-        <span class="dot" aria-hidden="true"></span>
-        <span>{cfg.lastUpdated ? `UPDATED: ${cfg.lastUpdated}` : 'STATUS: SCHEMA READY'}</span>
-      </div>
+      {headerSummary && (
+        <div class="page-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>{headerSummary}</span>
+        </div>
+      )}
     </section>
 
     <section class="metrics-grid" aria-label="Core competitive metrics">
-      <article class="metric-card">
-        <div class="metric-label">Resolution</div>
-        <div class:list={['metric-value', !cfg.video.resolution && 'is-empty']}>
-          {cfg.video.resolution ?? 'Pending'}
-        </div>
-        <div class="metric-hint">
-          {cfg.video.refreshRateHz ? `${cfg.video.refreshRateHz} Hz` : 'Display output'}
-        </div>
-      </article>
+      {cfg.video.resolution && (
+        <article class="metric-card">
+          <div class="metric-label">Resolution</div>
+          <div class="metric-value">{cfg.video.resolution}</div>
+          <div class="metric-hint">
+            {[
+              cfg.video.refreshRateHz ? `${cfg.video.refreshRateHz} Hz` : null,
+              cfg.video.displayMode,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </div>
+        </article>
+      )}
 
-      <article class="metric-card">
-        <div class="metric-label">Aspect Ratio</div>
-        <div class:list={['metric-value', !cfg.video.aspectRatio && 'is-empty']}>
-          {cfg.video.aspectRatio ?? 'Pending'}
-        </div>
-        <div class="metric-hint">
-          {cfg.video.scalingMode ?? 'Scaling mode'}
-        </div>
-      </article>
+      {cfg.video.aspectRatio && (
+        <article class="metric-card">
+          <div class="metric-label">Aspect Ratio</div>
+          <div class="metric-value">{cfg.video.aspectRatio}</div>
+          <div class="metric-hint">{cfg.video.displayMode ?? 'Native'}</div>
+        </article>
+      )}
 
-      <article class="metric-card">
-        <div class="metric-label">DPI</div>
-        <div class:list={['metric-value', cfg.mouse.dpi === null && 'is-empty']}>
-          {cfg.mouse.dpi ?? 'Pending'}
-        </div>
-        <div class="metric-hint">
-          {cfg.mouse.pollingRateHz ? `${cfg.mouse.pollingRateHz} Hz polling` : 'Sensor sensitivity'}
-        </div>
-      </article>
+      {cfg.mouse.dpi !== null && (
+        <article class="metric-card">
+          <div class="metric-label">DPI</div>
+          <div class="metric-value">{cfg.mouse.dpi}</div>
+          <div class="metric-hint">
+            {cfg.mouse.pollingRateHz ? `${cfg.mouse.pollingRateHz} Hz polling` : 'Mouse sensor DPI'}
+          </div>
+        </article>
+      )}
 
-      <article class="metric-card">
-        <div class="metric-label">Sensitivity</div>
-        <div class:list={['metric-value', cfg.mouse.sensitivity === null && 'is-empty']}>
-          {cfg.mouse.sensitivity ?? 'Pending'}
-        </div>
-        <div class="metric-hint">
-          {cfg.mouse.zoomSensitivity !== null ? `Zoom: ${cfg.mouse.zoomSensitivity}` : 'In-game sensitivity'}
-        </div>
-      </article>
+      {cfg.mouse.sensitivity !== null && (
+        <article class="metric-card">
+          <div class="metric-label">Sensitivity</div>
+          <div class="metric-value">{cfg.mouse.sensitivity}</div>
+          <div class="metric-hint">
+            {cfg.mouse.zoomSensitivity !== null ? `Zoom Sensitivity: ${cfg.mouse.zoomSensitivity}` : 'In-game sensitivity'}
+          </div>
+        </article>
+      )}
 
-      <article class="metric-card">
-        <div class="metric-label">eDPI</div>
-        <div class:list={['metric-value', edpi === null && 'is-empty']}>
-          {edpi ?? '—'}
-        </div>
-        <div class="metric-hint">Auto-calculated (DPI × Sens)</div>
-      </article>
+      {edpi !== null && (
+        <article class="metric-card">
+          <div class="metric-label">eDPI</div>
+          <div class="metric-value">{edpi}</div>
+          <div class="metric-hint">DPI × Sensitivity</div>
+        </article>
+      )}
     </section>
 
-    <section class="config-layout" aria-label="Crosshair, viewmodel, and launch options">
-      <article class="panel">
-        <div class="panel-head">
-          <h2>Crosshair</h2>
-          <button
-            class="copy-btn"
-            type="button"
-            data-copy-target={cfg.crosshair.shareCode ?? cfg.crosshair.consoleCommands ?? ''}
-            disabled={!cfg.crosshair.shareCode && !cfg.crosshair.consoleCommands}
-          >
-            COPY
-          </button>
-        </div>
-        <pre class:list={['code-block', !cfg.crosshair.shareCode && !cfg.crosshair.consoleCommands && 'is-empty']}>{
-          cfg.crosshair.shareCode ??
-          cfg.crosshair.consoleCommands ??
-          '// Crosshair share code or console string pending verification.'
-        }</pre>
-      </article>
+    <section class="config-layout" aria-label="Crosshair, viewmodel, and graphics settings">
+      {cfg.crosshair.consoleCommands && (
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Crosshair</h2>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy-target={cfg.crosshair.shareCode ?? cfg.crosshair.consoleCommands}
+            >
+              COPY
+            </button>
+          </div>
 
-      <article class="panel">
-        <div class="panel-head">
-          <h2>Viewmodel</h2>
-          <button
-            class="copy-btn"
-            type="button"
-            data-copy-target={cfg.viewmodel.commands ?? ''}
-            disabled={!cfg.viewmodel.commands}
-          >
-            COPY
-          </button>
-        </div>
-        <pre class:list={['code-block', !cfg.viewmodel.commands && 'is-empty']}>{
-          cfg.viewmodel.commands ??
-          '// Viewmodel console commands pending verification.'
-        }</pre>
-      </article>
+          {cfg.crosshair.params && <CrosshairPreview params={cfg.crosshair.params} />}
 
-      <article class="panel panel-full">
-        <div class="panel-head">
-          <h2>Launch Options</h2>
-          <button
-            class="copy-btn"
-            type="button"
-            data-copy-target={cfg.launchOptions ?? ''}
-            disabled={!cfg.launchOptions}
-          >
-            COPY
-          </button>
-        </div>
-        <pre class:list={['code-block', !cfg.launchOptions && 'is-empty']}>{
-          cfg.launchOptions ??
-          '// Steam launch options pending verification.'
-        }</pre>
-      </article>
+          <pre class="code-block">{cfg.crosshair.consoleCommands}</pre>
+        </article>
+      )}
 
-      <article class="panel panel-full">
-        <div class="panel-head">
-          <h2>Graphics Settings</h2>
-          <span class="pill">ADVANCED VIDEO</span>
-        </div>
-        <div class="graphics-grid">
-          {cfg.graphics.map((entry) => (
-            <div class="graphic-row">
-              <span>{entry.label}</span>
-              <strong class:list={[!entry.value && 'is-empty']}>
-                {entry.value ?? 'Pending'}
-              </strong>
-            </div>
-          ))}
-        </div>
-      </article>
+      {cfg.viewmodel.commands && (
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Viewmodel</h2>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy-target={cfg.viewmodel.commands}
+            >
+              COPY
+            </button>
+          </div>
+          <pre class="code-block">{cfg.viewmodel.commands}</pre>
+        </article>
+      )}
+
+      {cfg.launchOptions && (
+        <article class="panel panel-full">
+          <div class="panel-head">
+            <h2>Launch Options</h2>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy-target={cfg.launchOptions}
+            >
+              COPY
+            </button>
+          </div>
+          <pre class="code-block">{cfg.launchOptions}</pre>
+        </article>
+      )}
+
+      {visibleGraphics.length > 0 && (
+        <article class="panel panel-full">
+          <div class="panel-head">
+            <h2>Graphics Settings</h2>
+            <span class="pill">ADVANCED VIDEO</span>
+          </div>
+          <div class="graphics-grid">
+            {visibleGraphics.map((entry) => (
+              <div class="graphic-row">
+                <span>{entry.label}</span>
+                <strong>{entry.value}</strong>
+              </div>
+            ))}
+          </div>
+        </article>
+      )}
 
       <article class="panel panel-full">
         <div class="cfg-box">
           <div>
             <div class="panel-head" style="margin-bottom:4px">
-              <h2>Reviewed CFG Download</h2>
+              <h2>Sanitized CFG</h2>
             </div>
             <p>{cfg.cfgDownload.notes}</p>
           </div>
@@ -170,7 +181,7 @@ const cfgDownloadUrl =
             </a>
           ) : (
             <span class="download-btn is-disabled" aria-disabled="true">
-              CFG PENDING REVIEW
+              CFG PENDING APPROVAL
             </span>
           )}
         </div>

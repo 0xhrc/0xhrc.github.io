@@ -2,6 +2,7 @@ export type SocialIconId =
   | 'twitch'
   | 'youtube'
   | 'steam'
+  | 'github'
   | 'x'
   | 'instagram'
   | 'reddit';
@@ -40,6 +41,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: 'Steam',
     href: 'https://steamcommunity.com/id/0xHRC/',
     ariaLabel: 'Steam — 0xHRC',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    href: 'https://github.com/0xhrc',
+    ariaLabel: 'GitHub — 0xHRC',
   },
   {
     id: 'x',

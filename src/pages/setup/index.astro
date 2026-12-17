@@ -4,13 +4,15 @@ import SetupIcon from '../../components/SetupIcon.astro';
 import { SITE, withBase } from '../../config/site';
 import { SETUP_ITEMS, SETUP_SECTIONS } from '../../config/setup';
 
-const verifiedCount = SETUP_ITEMS.filter((item) => item.model !== null).length;
+const visibleItems = SETUP_ITEMS.filter((item) => item.model !== null);
+const peripheralCount = visibleItems.filter((item) => item.group === 'peripherals').length;
+const pcCount = visibleItems.filter((item) => item.group === 'pc').length;
 ---
 
 <BaseLayout
   activeRoute="setup"
   title={`Gaming Setup — ${SITE.title}`}
-  description="0xHRC Gaming Setup — configurable inventory for gaming peripherals and PC hardware specifications."
+  description="0xHRC Gaming Setup — gaming peripherals, monitors, and PC hardware specifications."
   showDockedPlayer={true}
 >
   <main class="page-shell" id="main">
@@ -19,22 +21,22 @@ const verifiedCount = SETUP_ITEMS.filter((item) => item.model !== null).length;
         <p class="page-eyebrow">0xHRC / HARDWARE INVENTORY</p>
         <h1 class="page-title">Gaming Setup</h1>
         <p class="page-lead">
-          Structured catalog for gaming peripherals and core PC specifications. Entries are populated only with verified hardware models and authorized links.
+          Daily driver gaming peripherals, dual-monitor display array, and core PC hardware.
         </p>
       </div>
-      <div class="page-badge" aria-label="Hardware publication status">
+      <div class="page-badge" aria-label="Hardware summary">
         <span class="dot" aria-hidden="true"></span>
-        <span>VERIFIED: {verifiedCount} / {SETUP_ITEMS.length}</span>
+        <span>{peripheralCount} PERIPHERALS · {pcCount} PC SPECS</span>
       </div>
     </section>
 
     <div class="filter-bar">
       <div class="filter-tabs" role="tablist" aria-label="Setup category filter">
         <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-setup-filter="all">
-          ALL ({SETUP_ITEMS.length})
+          ALL ({visibleItems.length})
         </button>
         {SETUP_SECTIONS.map((sec) => {
-          const count = SETUP_ITEMS.filter((i) => i.group === sec.id).length;
+          const count = visibleItems.filter((i) => i.group === sec.id).length;
           return (
             <button
               class="filter-tab"
@@ -48,11 +50,11 @@ const verifiedCount = SETUP_ITEMS.filter((item) => item.model !== null).length;
           );
         })}
       </div>
-      <span class="filter-meta">EDITABLE VIA SRC/CONFIG/SETUP.TS</span>
     </div>
 
     {SETUP_SECTIONS.map((section) => {
-      const items = SETUP_ITEMS.filter((item) => item.group === section.id);
+      const items = visibleItems.filter((item) => item.group === section.id);
+      if (!items.length) return null;
       return (
         <section class="setup-section" data-setup-section={section.id} aria-labelledby={`heading-${section.id}`}>
           <div class="section-heading">
@@ -60,83 +62,74 @@ const verifiedCount = SETUP_ITEMS.filter((item) => item.model !== null).length;
               <span>{section.eyebrow}</span>
               <h2 id={`heading-${section.id}`}>{section.title}</h2>
             </div>
-            <span>{items.length} CATEGORIES</span>
+            <span>{items.length} ITEMS</span>
           </div>
 
           <div class="setup-grid">
             {items.map((item) => {
-              const hasModel = Boolean(item.model);
+              const hasLinks = Boolean(item.officialUrl || item.affiliateUrl);
               return (
                 <article class="gear-card">
                   <div class="gear-media">
                     {item.image ? (
                       <img
                         src={withBase(item.image)}
-                        alt={item.imageAlt ?? `${item.category} — ${item.model ?? 'Hardware image'}`}
+                        alt={item.imageAlt ?? `${item.category} — ${item.model}`}
                         loading="lazy"
                         decoding="async"
                       />
                     ) : (
                       <div class="gear-placeholder">
                         <SetupIcon id={item.icon} />
-                        <span>IMAGE SLOT</span>
+                        <span>{item.brand.toUpperCase()}</span>
                       </div>
                     )}
                   </div>
 
                   <div class="gear-top">
                     <span class="gear-cat">{item.category}</span>
-                    <span class:list={['pill', hasModel && 'live']}>
-                      {hasModel ? 'VERIFIED' : 'PENDING'}
-                    </span>
+                    <span class="pill live">{item.brand}</span>
                   </div>
 
-                  <h3 class:list={['gear-model', !hasModel && 'is-empty']}>
-                    {item.model ?? 'Awaiting verified hardware'}
-                  </h3>
+                  <h3 class="gear-model">{item.model}</h3>
 
-                  {item.specs.length > 0 ? (
+                  {item.specs.length > 0 && (
                     <ul class="gear-specs">
                       {item.specs.map((spec) => (
                         <li>{spec}</li>
                       ))}
                     </ul>
-                  ) : (
-                    <p class="gear-empty-note">
-                      Specifications slot ready. No unverified specs published.
-                    </p>
                   )}
 
                   {item.notes && <p class="gear-note">{item.notes}</p>}
 
-                  <div class="gear-foot">
-                    <span>
-                      {item.officialUrl || item.affiliateUrl ? 'LINKS' : 'OFFICIAL / AFFILIATE SLOTS'}
-                    </span>
-                    <div class="gear-actions">
-                      {item.officialUrl && (
-                        <a
-                          class="gear-link secondary"
-                          href={item.officialUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {item.officialLabel ?? 'Official'} ↗
-                        </a>
-                      )}
-                      {item.affiliateUrl && (
-                        <a
-                          class="gear-link"
-                          href={item.affiliateUrl}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
-                        >
-                          {item.affiliateLabel ?? 'Affiliate'} ↗
-                        </a>
-                      )}
-                      {!item.officialUrl && !item.affiliateUrl && <span>—</span>}
+                  {hasLinks && (
+                    <div class="gear-foot">
+                      <span>PRODUCT</span>
+                      <div class="gear-actions">
+                        {item.officialUrl && (
+                          <a
+                            class="gear-link secondary"
+                            href={item.officialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.officialLabel ?? 'Official'} ↗
+                          </a>
+                        )}
+                        {item.affiliateUrl && (
+                          <a
+                            class="gear-link"
+                            href={item.affiliateUrl}
+                            target="_blank"
+                            rel="noopener noreferrer sponsored"
+                          >
+                            {item.affiliateLabel ?? 'Buy'} ↗
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </article>
               );
             })}

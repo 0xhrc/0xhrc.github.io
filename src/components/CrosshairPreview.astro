@@ -1,0 +1,132 @@
+---
+import type { CrosshairParams } from '../config/configs';
+
+interface Props {
+  params: CrosshairParams;
+}
+
+const { params } = Astro.props;
+
+// Map CS2 crosshair units onto a crisp 160x96 preview stage (center = 80, 48).
+// Scale factor 4 gives high legibility while preserving exact size/thickness proportions.
+const scale = 4;
+const cx = 80;
+const cy = 48;
+const armLen = Math.max(2, params.size * scale);
+const armThick = Math.max(1.5, params.thickness * scale);
+// Do not invent cl_crosshairgap: when null, render neutral visual separation (4px) and disclose it below.
+const visualGap = params.gap !== null ? Math.max(0, (4 + params.gap) * 1.4) : 4;
+const rgba = `rgba(${params.color.r}, ${params.color.g}, ${params.color.b}, ${(params.alpha / 255).toFixed(3)})`;
+const outlineStroke = params.drawOutline ? 'rgba(0, 0, 0, 0.85)' : 'none';
+const outlineWidth = params.drawOutline ? Math.max(1, (params.outlineThickness ?? 1) * 1.2) : 0;
+---
+
+<div class="xhair-preview" data-xhair-preview data-bg="dark">
+  <div class="xhair-bar">
+    <span class="xhair-label">VISUAL PREVIEW</span>
+    <div class="xhair-bg-switch" role="group" aria-label="Crosshair preview backdrop">
+      <button type="button" class="xhair-bg-btn is-active" data-xhair-bg="dark">DARK</button>
+      <button type="button" class="xhair-bg-btn" data-xhair-bg="dust">DUST</button>
+      <button type="button" class="xhair-bg-btn" data-xhair-bg="bright">BRIGHT</button>
+    </div>
+  </div>
+
+  <div class="xhair-stage">
+    <svg
+      viewBox="0 0 160 96"
+      width="160"
+      height="96"
+      role="img"
+      aria-label={`CS2 crosshair preview: style ${params.style}, size ${params.size}, thickness ${params.thickness}, rgb(${params.color.r},${params.color.g},${params.color.b})`}
+    >
+      {/* Subtle tactical reference grid */}
+      <line x1="80" y1="8" x2="80" y2="88" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="2 4" />
+      <line x1="16" y1="48" x2="144" y2="48" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="2 4" />
+
+      {/* Top arm (omitted when cl_crosshair_t is true) */}
+      {!params.tStyle && (
+        <rect
+          x={cx - armThick / 2}
+          y={cy - visualGap - armLen}
+          width={armThick}
+          height={armLen}
+          fill={rgba}
+          stroke={outlineStroke}
+          stroke-width={outlineWidth}
+        />
+      )}
+
+      {/* Bottom arm */}
+      <rect
+        x={cx - armThick / 2}
+        y={cy + visualGap}
+        width={armThick}
+        height={armLen}
+        fill={rgba}
+        stroke={outlineStroke}
+        stroke-width={outlineWidth}
+      />
+
+      {/* Left arm */}
+      <rect
+        x={cx - visualGap - armLen}
+        y={cy - armThick / 2}
+        width={armLen}
+        height={armThick}
+        fill={rgba}
+        stroke={outlineStroke}
+        stroke-width={outlineWidth}
+      />
+
+      {/* Right arm */}
+      <rect
+        x={cx + visualGap}
+        y={cy - armThick / 2}
+        width={armLen}
+        height={armThick}
+        fill={rgba}
+        stroke={outlineStroke}
+        stroke-width={outlineWidth}
+      />
+
+      {/* Center dot */}
+      {params.dot && (
+        <rect
+          x={cx - armThick / 2}
+          y={cy - armThick / 2}
+          width={armThick}
+          height={armThick}
+          fill={rgba}
+          stroke={outlineStroke}
+          stroke-width={outlineWidth}
+        />
+      )}
+    </svg>
+  </div>
+
+  <p class="xhair-caption">
+    Style {params.style} · Size {params.size} · Thickness {params.thickness} · RGB({params.color.r}, {params.color.g}, {params.color.b}) · Alpha {params.alpha} · Dot {params.dot ? 'On' : 'Off'} · Outline {params.drawOutline ? 'On' : 'Off'}
+    {params.gap === null && ' · Gap unrecorded (neutral spacing shown)'}
+  </p>
+</div>
+
+<script>
+  function bindCrosshairBackdrops() {
+    document.querySelectorAll<HTMLElement>('[data-xhair-preview]').forEach((wrap) => {
+      wrap.querySelectorAll<HTMLButtonElement>('[data-xhair-bg]').forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.xhairBg || 'dark';
+          wrap.dataset.bg = mode;
+          wrap.querySelectorAll<HTMLButtonElement>('[data-xhair-bg]').forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindCrosshairBackdrops);
+  bindCrosshairBackdrops();
+</script>

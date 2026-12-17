@@ -26,6 +26,14 @@ const { id } = Astro.props;
     <path d="M6 10h2M10 10h2M14 10h2M18 10h.01M6 14h12" />
   </svg>
 )}
+{id === 'keypad' && (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3.5" y="6" width="17" height="12" rx="2" />
+    <rect x="6" y="10" width="3" height="4" rx="0.6" />
+    <rect x="10.5" y="10" width="3" height="4" rx="0.6" />
+    <rect x="15" y="10" width="3" height="4" rx="0.6" />
+  </svg>
+)}
 {id === 'headset' && (
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M4 13a8 8 0 0 1 16 0" />
@@ -77,5 +85,12 @@ const { id } = Astro.props;
     <circle cx="12" cy="12" r="8.5" />
     <circle cx="12" cy="12" r="2" />
     <path d="M12 3.5c2 2 2 5 0 6.5M20.5 12c-2 2-5 2-6.5 0M12 20.5c-2-2-2-5 0-6.5M3.5 12c2-2 5-2 6.5 0" />
+  </svg>
+)}
+{id === 'case' && (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="5" y="3" width="14" height="18" rx="2" />
+    <path d="M9 7h6M9 11h6" />
+    <circle cx="12" cy="16.5" r="1.5" />
   </svg>
 )}

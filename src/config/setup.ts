@@ -4,6 +4,7 @@ export type SetupIconId =
   | 'monitor'
   | 'mouse'
   | 'keyboard'
+  | 'keypad'
   | 'headset'
   | 'mousepad'
   | 'cpu'
@@ -11,28 +12,30 @@ export type SetupIconId =
   | 'ram'
   | 'motherboard'
   | 'storage'
-  | 'cooling';
+  | 'cooling'
+  | 'case';
 
 export interface SetupItem {
   id: string;
   category: string;
   group: SetupGroup;
   icon: SetupIconId;
-  /** Verified hardware model name, or null while pending confirmation. */
+  brand: string;
+  /** Verified hardware model name. */
   model: string | null;
-  /** Verified technical specifications list. Leave empty until confirmed. */
+  /** Verified technical specifications list. */
   specs: string[];
-  /** Relative path under /public (e.g. "assets/setup/mouse.webp"), or null. */
+  /** Relative path under /public when authorized product art is provided, or null for icon fallback. */
   image: string | null;
   /** Optional custom alt text for product image. */
   imageAlt?: string | null;
-  /** Optional official manufacturer product page URL, or null. */
+  /** Optional official manufacturer product page URL. */
   officialUrl: string | null;
   officialLabel?: string;
-  /** Optional verified affiliate URL, or null. Never publish fictional URLs. */
+  /** Optional affiliate URL (e.g. Amazon Associates). Hidden in UI while null. */
   affiliateUrl: string | null;
   affiliateLabel?: string;
-  /** Personal observations or usage notes about the gear. */
+  /** Optional personal observations or notes about the gear. */
   notes: string | null;
 }
 
@@ -48,31 +51,47 @@ export const SETUP_SECTIONS: SetupSectionMeta[] = [
     id: 'peripherals',
     eyebrow: '01 / INPUT & DISPLAY',
     title: 'Gaming Peripherals',
-    description: 'Primary display, aiming hardware, tactile input, and audio monitoring.',
+    description: 'Displays, aiming hardware, keyboards, audio monitoring, and desk surface.',
   },
   {
     id: 'pc',
     eyebrow: '02 / CORE RIG',
     title: 'PC Specifications',
-    description: 'Core compute, rendering, memory, storage, and thermal hardware.',
+    description: 'Compute, graphics, memory, storage, liquid cooling, and chassis.',
   },
 ];
 
 /**
- * Hardware inventory schema.
- * Keep unverified values as null / [] — never publish fabricated models or affiliate URLs.
+ * Owner-verified hardware inventory (v0.4.1).
+ * Unreported items (such as PSU) remain omitted; affiliate links remain null until real links exist.
  */
 export const SETUP_ITEMS: SetupItem[] = [
   // Gaming Peripherals
   {
-    id: 'monitor',
-    category: 'Monitor',
+    id: 'monitor-primary',
+    category: 'Primary Monitor',
     group: 'peripherals',
     icon: 'monitor',
-    model: null,
-    specs: [],
+    brand: 'MSI',
+    model: 'MSI MAG 276CXF',
+    specs: ['1920×1080', '280 Hz', '27" Rapid VA'],
     image: null,
-    officialUrl: null,
+    officialUrl: 'https://www.msi.com/Monitor/MAG-276CXF',
+    officialLabel: 'MSI Official',
+    affiliateUrl: null,
+    notes: null,
+  },
+  {
+    id: 'monitor-secondary',
+    category: 'Secondary Monitor',
+    group: 'peripherals',
+    icon: 'monitor',
+    brand: 'Samsung',
+    model: 'Samsung Odyssey G5',
+    specs: ['2560×1440', '165 Hz'],
+    image: null,
+    officialUrl: 'https://www.samsung.com/us/monitors/gaming/',
+    officialLabel: 'Samsung',
     affiliateUrl: null,
     notes: null,
   },
@@ -81,20 +100,37 @@ export const SETUP_ITEMS: SetupItem[] = [
     category: 'Mouse',
     group: 'peripherals',
     icon: 'mouse',
-    model: null,
-    specs: [],
+    brand: 'Logitech',
+    model: 'Logitech G502 HERO',
+    specs: ['400 DPI', 'HERO 25K Sensor'],
     image: null,
-    officialUrl: null,
+    officialUrl: 'https://www.logitechg.com/en-us/shop/p/g502-hero-gaming-mouse',
+    officialLabel: 'Logitech G',
     affiliateUrl: null,
     notes: null,
   },
   {
-    id: 'keyboard',
-    category: 'Keyboard',
+    id: 'keyboard-primary',
+    category: 'Primary Keyboard',
     group: 'peripherals',
     icon: 'keyboard',
-    model: null,
-    specs: [],
+    brand: 'Redragon',
+    model: 'Redragon Kumara Pro',
+    specs: ['TKL Layout', 'Mechanical'],
+    image: null,
+    officialUrl: 'https://www.redragon.com.br/',
+    officialLabel: 'Redragon',
+    affiliateUrl: null,
+    notes: null,
+  },
+  {
+    id: 'keypad-secondary',
+    category: 'Secondary Keypad',
+    group: 'peripherals',
+    icon: 'keypad',
+    brand: 'SayoDevice',
+    model: 'SayoDevice O3C',
+    specs: ['3-Key Hall Effect Keypad'],
     image: null,
     officialUrl: null,
     affiliateUrl: null,
@@ -105,10 +141,12 @@ export const SETUP_ITEMS: SetupItem[] = [
     category: 'Headset',
     group: 'peripherals',
     icon: 'headset',
-    model: null,
-    specs: [],
+    brand: 'Havit',
+    model: 'Havit H2002D',
+    specs: ['53 mm Drivers', '3.5 mm Analog'],
     image: null,
-    officialUrl: null,
+    officialUrl: 'https://havitsmart.com/products/havit-gaming-headphones-h2002d-3-5mm',
+    officialLabel: 'Havit',
     affiliateUrl: null,
     notes: null,
   },
@@ -117,10 +155,12 @@ export const SETUP_ITEMS: SetupItem[] = [
     category: 'Mousepad',
     group: 'peripherals',
     icon: 'mousepad',
-    model: null,
-    specs: [],
+    brand: 'HyperX',
+    model: 'HyperX Pulsefire Mat XL',
+    specs: ['Model: HMPM1-XL', 'PN: 4Z7X5AA', '900×420×3 mm', 'Cloth · Stitched Edges'],
     image: null,
-    officialUrl: null,
+    officialUrl: 'https://row.hyperx.com/collections/mouse-pads/products/hyperx-pulsefire-mat-cloth-gaming-mouse-pad',
+    officialLabel: 'HyperX',
     affiliateUrl: null,
     notes: null,
   },
@@ -131,10 +171,12 @@ export const SETUP_ITEMS: SetupItem[] = [
     category: 'CPU',
     group: 'pc',
     icon: 'cpu',
-    model: null,
-    specs: [],
+    brand: 'AMD',
+    model: 'AMD Ryzen 7 5700G',
+    specs: ['8 Cores / 16 Threads', 'AM4 · Zen 3'],
     image: null,
-    officialUrl: null,
+    officialUrl: 'https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700g.html',
+    officialLabel: 'AMD',
     affiliateUrl: null,
     notes: null,
   },
@@ -143,22 +185,12 @@ export const SETUP_ITEMS: SetupItem[] = [
     category: 'GPU',
     group: 'pc',
     icon: 'gpu',
-    model: null,
-    specs: [],
+    brand: 'AMD',
+    model: 'AMD Radeon RX 7600',
+    specs: ['8 GB GDDR6 VRAM', 'RDNA 3'],
     image: null,
-    officialUrl: null,
-    affiliateUrl: null,
-    notes: null,
-  },
-  {
-    id: 'ram',
-    category: 'RAM',
-    group: 'pc',
-    icon: 'ram',
-    model: null,
-    specs: [],
-    image: null,
-    officialUrl: null,
+    officialUrl: 'https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html',
+    officialLabel: 'AMD',
     affiliateUrl: null,
     notes: null,
   },
@@ -167,22 +199,54 @@ export const SETUP_ITEMS: SetupItem[] = [
     category: 'Motherboard',
     group: 'pc',
     icon: 'motherboard',
-    model: null,
-    specs: [],
+    brand: 'ASUS',
+    model: 'ASUS PRIME B450M-GAMING',
+    specs: ['AM4 · B450 Chipset', 'Micro-ATX'],
     image: null,
-    officialUrl: null,
+    officialUrl: 'https://www.asus.com/motherboards-components/motherboards/prime/',
+    officialLabel: 'ASUS',
+    affiliateUrl: null,
+    notes: 'Exact board revision/variant pending confirmation.',
+  },
+  {
+    id: 'ram',
+    category: 'RAM',
+    group: 'pc',
+    icon: 'ram',
+    brand: 'Corsair',
+    model: 'Corsair Vengeance LPX 32 GB',
+    specs: ['2×16 GB', 'DDR4 3200 MHz', 'CMK32GX4M2E3200C16'],
+    image: null,
+    officialUrl: 'https://www.corsair.com/us/en/p/memory/cmk32gx4m2e3200c16/vengeance-lpx-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk32gx4m2e3200c16',
+    officialLabel: 'Corsair',
     affiliateUrl: null,
     notes: null,
   },
   {
-    id: 'storage',
-    category: 'Storage',
+    id: 'storage-primary',
+    category: 'Primary SSD',
     group: 'pc',
     icon: 'storage',
-    model: null,
-    specs: [],
+    brand: 'Kingston',
+    model: 'Kingston NV3 NVMe 1 TB',
+    specs: ['1 TB', 'M.2 NVMe PCIe 4.0'],
     image: null,
-    officialUrl: null,
+    officialUrl: 'https://www.kingston.com/en/ssd/nv3-pcie-4-0-nvme-ssd',
+    officialLabel: 'Kingston',
+    affiliateUrl: null,
+    notes: null,
+  },
+  {
+    id: 'storage-secondary',
+    category: 'Secondary SSD',
+    group: 'pc',
+    icon: 'storage',
+    brand: 'Kingston',
+    model: 'Kingston A400 SATA 240 GB',
+    specs: ['240 GB', 'SATA III'],
+    image: null,
+    officialUrl: 'https://www.kingston.com/en/ssd/a400-solid-state-drive',
+    officialLabel: 'Kingston',
     affiliateUrl: null,
     notes: null,
   },
@@ -191,10 +255,26 @@ export const SETUP_ITEMS: SetupItem[] = [
     category: 'Cooling',
     group: 'pc',
     icon: 'cooling',
-    model: null,
-    specs: [],
+    brand: 'Rise Mode',
+    model: 'Rise Mode Gamer Black RGB 240 mm',
+    specs: ['240 mm AIO Liquid Cooler', 'RGB'],
     image: null,
-    officialUrl: null,
+    officialUrl: 'https://risemode.com/water-cooler',
+    officialLabel: 'Rise Mode',
+    affiliateUrl: null,
+    notes: null,
+  },
+  {
+    id: 'case',
+    category: 'Case',
+    group: 'pc',
+    icon: 'case',
+    brand: 'T-Dagger',
+    model: 'T-Dagger Cube White Mid Tower',
+    specs: ['Model: T-TGC305W', 'Mid Tower · White'],
+    image: null,
+    officialUrl: 'https://www.t-dagger.com/products/t-dagger-t-tgc305w-gaming-case-cube-w',
+    officialLabel: 'T-Dagger',
     affiliateUrl: null,
     notes: null,
   },

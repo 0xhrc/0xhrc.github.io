@@ -1,30 +1,47 @@
-# HANDOFF — Phase 0.4.0 & GitHub Integration
+# HANDOFF — v0.4.1 (Gaming Setup & Competitive Profile — Ready for Review)
 
-## Current State
+## Public Deployment Baseline
 
-- **Platform:** Astro + TypeScript static site (`output: 'static'`), configured for `https://0xhrc.github.io` (`BASE_PATH=/`) with automatic `@astrojs/sitemap` generation and GitHub Actions Pages workflow (`.github/workflows/deploy.yml`).
-- **Visual identity:** Fallen Angel dark-cinematic design preserved from v0.2 (black wings SVG, luminous halo, glassmorphic card, particles, `prefers-reduced-motion`).
-- **Routes:** `/` (Home), `/setup/` (Gaming Setup), `/configs/` (Competitive Settings) with Astro `<ClientRouter />` transitions and persistent Web Audio music player (`transition:persist="heretic-audio-engine"`).
+- **Live URL:** `https://0xhrc.github.io/` (v0.4.0 deployed at `c8be8c4`)
+- **Repository:** `https://github.com/0xhrc/0xhrc.github.io` (`main`)
+- **Local Identity:** `0xHRC <370348892+0xhrc@users.noreply.github.com>` (isolated local GCM config; global Git config and personal `gh` CLI untouched).
 
-## Delivered in v0.4.0
+## Delivered in Local Commit v0.4.1 (Awaiting Review Before Push)
 
-- **Read-only local collectors:**
-  - `scripts/collect-hardware.ps1` — passive Windows CIM/WMI + Win32 display mode collector (allowlist-only; excludes serials, UUIDs, MAC/IP, hostname, username, device instance IDs, product keys, and personal paths). Writes sanitized review output to gitignored `.local/hardware-sanitized.json`.
-  - `scripts/collect-cs2-config.ps1` — passive read-only Steam/CS2 parser (allowlist-only; excludes Steam IDs, account names, credentials, tokens, private server IPs, and personal paths). Writes sanitized review drafts to gitignored `.local/cs2-config-sanitized.json` and `.local/cs2-public-draft.cfg`.
-- **Gaming Setup UI (`src/config/setup.ts`, `src/pages/setup/index.astro`):** Extended for product images (`image`, `imageAlt`), specs (`specs`), official manufacturer links (`officialUrl`, `officialLabel`), optional affiliate links (`affiliateUrl`, `affiliateLabel`), and personal equipment notes (`notes`). Unapproved hardware remains unpopulated (`null` / `[]`).
-- **Music Library (`src/config/playlist.ts`, `src/components/MusicPlayer.astro`, `docs/MUSIC-LIBRARY.md`):** Added optional track `cover` and `license` fields and documented adding authorized, metadata-stripped MP3 tracks in `public/audio/`.
-- **Public Repo & GitHub Readiness:**
-  - Local Git repository initialized in this project root on branch `main`.
-  - Local author identity configured exclusively on this repo: `0xHRC <370348892+0xhrc@users.noreply.github.com>` (global Git config untouched).
-  - Local HTTP credential isolation enabled (`credential.useHttpPath=true`, `credential.username=0xhrc`) to prevent accidental personal-account authentication.
-  - Remote `origin` configured to `https://github.com/0xhrc/0xhrc.github.io.git` (verified owned by `0xhrc`, user ID `370348892`).
-  - `.gitignore` excludes `node_modules/`, `dist/`, `.astro/`, `.local/`, collector outputs, diagnostics, credentials/keys, private assets, and local backups (`heretic-fallen-angel/`, `backups/`).
-  - OPSEC pass completed: zero personal paths, zero secrets/tokens, zero Steam IDs/IPs/MACs, zero metadata in `public/assets/avatar.png`, `public/og-image.png`, and `public/audio/ambient-demo.mp3`.
+### 1. Gaming Setup (`/setup/`) — Owner-Approved Hardware (`src/config/setup.ts`)
+- **Gaming Peripherals (7 cards):**
+  - Primary Monitor: MSI `MAG 276CXF` (`1920×1080`, `280 Hz`, `27" Rapid VA`)
+  - Secondary Monitor: Samsung `Odyssey G5` (`2560×1440`, `165 Hz`)
+  - Mouse: Logitech `G502 HERO` (`400 DPI`, `HERO 25K Sensor`)
+  - Primary Keyboard: Redragon `Kumara Pro`
+  - Secondary Keypad: SayoDevice `O3C`
+  - Headset: Havit `H2002D`
+  - Mousepad: HyperX `Pulsefire Mat XL` (`HMPM1-XL`, `4Z7X5AA`, `900×420×3 mm`, verified official HyperX specs)
+- **PC Specifications (8 cards; PSU omitted as unreported):**
+  - CPU: AMD `Ryzen 7 5700G` (`8 Cores / 16 Threads`)
+  - GPU: AMD `Radeon RX 7600` (`8 GB GDDR6 VRAM`)
+  - Motherboard: ASUS `PRIME B450M-GAMING` (exact variant noted as pending confirmation)
+  - RAM: Corsair `Vengeance LPX 32 GB` (`2×16 GB`, `DDR4 3200 MHz`, `CMK32GX4M2E3200C16`)
+  - Primary SSD: Kingston `NV3 NVMe 1 TB`
+  - Secondary SSD: Kingston `A400 SATA 240 GB`
+  - Cooling: Rise Mode `Gamer Black RGB 240 mm`
+  - Case: T-Dagger `Cube White Mid Tower` (`T-TGC305W`)
+- **UI refinements:** Added `keypad` and `case` icons, verified official manufacturer product links, removed all dev/placeholder strings (`EDITABLE VIA`, `OFFICIAL / AFFILIATE SLOTS`, `IMAGE SLOT`), kept optional affiliate fields prepared in schema (`affiliateUrl: null`, hidden in UI).
 
-## Pending User Approvals & Next Steps
+### 2. Competitive Settings (`/configs/`) — Local Preview Ready (`src/config/configs.ts`)
+- **Core telemetry:** `1920×1080`, `16:9`, `280 Hz`, `Fullscreen`, `400 DPI`, `1.75` sensitivity, `700 eDPI` (auto-calculated), Zoom Sensitivity `1`.
+- **Crosshair & Viewmodel:** Imported from sanitized local config (`CrosshairPreview.astro` renders live SVG preview from collected parameters with `DARK / DUST / BRIGHT` backdrops; `cl_crosshairgap` and share code not invented and explicitly disclosed).
+- **Graphics Settings:** 12 verified settings displayed; `NVIDIA Reflex Low Latency` omitted/null pending confirmation on AMD RX 7600; unknown Launch Options hidden.
+- **CFG Download:** Prepared in schema (`0xhrc-cs2.cfg`), kept unavailable (`CFG PENDING APPROVAL`) until owner approval.
 
-1. **Approve local site preview and public file list** before executing the first `git push -u origin main`.
-2. **Confirm multimedia asset publication authorization** for `public/assets/avatar.png` and `public/audio/ambient-demo.mp3` (baseline demo assets currently included in `public/`).
-3. **Authenticate Git as `0xhrc`** (isolated from any personal `gh` / Windows Credential Manager session) before pushing to `https://github.com/0xhrc/0xhrc.github.io.git`, then enable GitHub Pages (`Settings → Pages → Source: GitHub Actions`).
-4. **Approve real profile data publication:** Review `.local/hardware-sanitized.json`, `.local/cs2-config-sanitized.json`, and `.local/cs2-public-draft.cfg` to populate `src/config/setup.ts` and `src/config/configs.ts` (plus manual Mouse/Keyboard/Headset/Mousepad/Cooling models and Mouse DPI).
-5. **Final audio library & Heretic Studio launch:** Replace/expand `public/audio/ambient-demo.mp3` with final authorized MP3 tracks, and switch `HERETIC_STUDIO.status` in `src/config/socials.ts` once `https://0xhrc.alfastore.fun` is live.
+### 3. Public Profile Refinements
+- Added **GitHub** (`https://github.com/0xhrc`) to Home social icons (7-column desktop / 4-column mobile grid) while preserving Heretic Studio (`COMING SOON`).
+- Removed `STATUS: SCHEMA READY` and internal dev labels across all pages.
+- Added **Minimize / Restore** toggle to the subpage docked music player (persisted via `localStorage` key `0xhrc_player_minimized_v1`) with continuous uninterrupted audio playback across `/`, `/setup/`, and `/configs/`.
+
+## Pending Actions (Awaiting Owner Approval)
+
+1. **Review local preview (`http://localhost:4321/`)** and approve pushing v0.4.1 to `origin/main` (`https://0xhrc.github.io/`).
+2. **Optional CFG publication:** Approve copying sanitized `.local/cs2-public-draft.cfg` to `public/configs/0xhrc-cs2.cfg` and setting `cfgDownload.reviewed = true`.
+3. **Optional hardware details:** Confirm exact ASUS `PRIME B450M-GAMING` variant, optional authorized product photos, and future Amazon Associates links when ready.
+4. **GitHub Pages Source setting (one-time):** Confirm `Settings → Pages → Source` is set to `GitHub Actions` to disable the legacy Jekyll build job.

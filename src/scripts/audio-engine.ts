@@ -19,6 +19,7 @@ interface StoredPrefs {
 
 const PREFS_KEY = '0xhrc_player_prefs_v1';
 const ENTERED_KEY = '0xhrc_entered_session_v1';
+const MINIMIZED_KEY = '0xhrc_player_minimized_v1';
 
 function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
@@ -291,21 +292,51 @@ class HereticAudioController {
       if (this.boundRoots.has(root)) return;
       this.boundRoots.add(root);
 
-      const playBtn = root.querySelector<HTMLButtonElement>('[data-action="play"]');
+      const playBtns = root.querySelectorAll<HTMLButtonElement>('[data-action="play"]');
       const prevBtn = root.querySelector<HTMLButtonElement>('[data-action="prev"]');
       const nextBtn = root.querySelector<HTMLButtonElement>('[data-action="next"]');
       const muteBtn = root.querySelector<HTMLButtonElement>('[data-action="mute"]');
       const loopBtn = root.querySelector<HTMLButtonElement>('[data-action="loop"]');
       const listBtn = root.querySelector<HTMLButtonElement>('[data-action="playlist"]');
+      const minBtn = root.querySelector<HTMLButtonElement>('[data-action="minimize"]');
       const seekInput = root.querySelector<HTMLInputElement>('[data-control="seek"]');
       const volInput = root.querySelector<HTMLInputElement>('[data-control="volume"]');
       const listDrawer = root.querySelector<HTMLElement>('[data-playlist-drawer]');
 
-      playBtn?.addEventListener('click', () => this.togglePlay());
+      playBtns.forEach((btn) => btn.addEventListener('click', () => this.togglePlay()));
       prevBtn?.addEventListener('click', () => this.prev());
       nextBtn?.addEventListener('click', () => this.next());
       muteBtn?.addEventListener('click', () => this.toggleMute());
       loopBtn?.addEventListener('click', () => this.cycleLoop());
+
+      if (minBtn && root instanceof HTMLElement) {
+        const applyMinimized = (minimized: boolean) => {
+          root.dataset.minimized = minimized ? 'true' : 'false';
+          root.closest<HTMLElement>('.dock-player-wrap')?.setAttribute('data-minimized', minimized ? 'true' : 'false');
+          minBtn.setAttribute('aria-expanded', String(!minimized));
+          minBtn.setAttribute('aria-label', minimized ? 'Restore music player' : 'Minimize music player');
+          const minIcon = minBtn.querySelector<SVGElement>('[data-icon="min"]');
+          const maxIcon = minBtn.querySelector<SVGElement>('[data-icon="max"]');
+          if (minIcon && maxIcon) {
+            minIcon.style.display = minimized ? 'none' : 'block';
+            maxIcon.style.display = minimized ? 'block' : 'none';
+          }
+        };
+
+        let savedMin = false;
+        try {
+          savedMin = localStorage.getItem(MINIMIZED_KEY) === '1';
+        } catch {}
+        applyMinimized(savedMin);
+
+        minBtn.addEventListener('click', () => {
+          const next = root.dataset.minimized !== 'true';
+          applyMinimized(next);
+          try {
+            localStorage.setItem(MINIMIZED_KEY, next ? '1' : '0');
+          } catch {}
+        });
+      }
 
       listBtn?.addEventListener('click', () => {
         if (!listDrawer) return;
@@ -377,7 +408,7 @@ class HereticAudioController {
       const noticeEl = root.querySelector('[data-field="notice"]');
       const seekEl = root.querySelector<HTMLInputElement>('[data-control="seek"]');
       const volEl = root.querySelector<HTMLInputElement>('[data-control="volume"]');
-      const playBtn = root.querySelector<HTMLButtonElement>('[data-action="play"]');
+      const playBtns = root.querySelectorAll<HTMLButtonElement>('[data-action="play"]');
       const muteBtn = root.querySelector<HTMLButtonElement>('[data-action="mute"]');
       const loopBtn = root.querySelector<HTMLButtonElement>('[data-action="loop"]');
 
@@ -417,7 +448,7 @@ class HereticAudioController {
       if (volEl) {
         volEl.value = String(volPercent);
       }
-      if (playBtn) {
+      playBtns.forEach((playBtn) => {
         playBtn.setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music');
         playBtn.setAttribute('aria-pressed', String(isPlaying));
         const playIcon = playBtn.querySelector<SVGElement>('[data-icon="play"]');
@@ -426,7 +457,7 @@ class HereticAudioController {
           playIcon.style.display = isPlaying ? 'none' : 'block';
           pauseIcon.style.display = isPlaying ? 'block' : 'none';
         }
-      }
+      });
       if (muteBtn) {
         const isMuted = this.muted || this.volume === 0;
         muteBtn.setAttribute('aria-label', isMuted ? 'Unmute audio' : 'Mute audio');
