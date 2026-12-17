@@ -20,6 +20,14 @@ export interface CrosshairParams {
   sniperWidth: number;
 }
 
+export interface ViewmodelParams {
+  fov: number;
+  offsetX: number;
+  offsetY: number;
+  offsetZ: number;
+  presetPos: number;
+}
+
 export interface CompetitiveConfig {
   game: string;
   lastUpdated: string | null;
@@ -42,6 +50,8 @@ export interface CompetitiveConfig {
   };
   viewmodel: {
     commands: string | null;
+    previewImage: string | null;
+    params: ViewmodelParams | null;
   };
   graphics: GraphicSettingEntry[];
   launchOptions: string | null;
@@ -95,6 +105,14 @@ export const COMPETITIVE_CONFIG: CompetitiveConfig = {
   viewmodel: {
     commands:
       'viewmodel_fov 68; viewmodel_offset_x -0.5; viewmodel_offset_y 2; viewmodel_offset_z -1; viewmodel_presetpos 0;',
+    previewImage: 'assets/configs/viewmodel.webp',
+    params: {
+      fov: 68,
+      offsetX: -0.5,
+      offsetY: 2,
+      offsetZ: -1,
+      presetPos: 0,
+    },
   },
   graphics: [
     { key: 'boost_player_contrast', label: 'Boost Player Contrast', value: 'Enabled' },

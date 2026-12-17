@@ -94,7 +94,7 @@ input:focus-visible {
 }
 
 /* ===========================
-   FALLEN ANGEL ATMOSPHERE
+   HERETIC ATMOSPHERE
    =========================== */
 
 .scene,
@@ -934,6 +934,132 @@ input:focus-visible {
   color: #88a2b9;
 }
 
+/* Viewmodel Illustrative Preview & Native Dialog Lightbox */
+.vm-preview {
+  margin-top: 12px;
+  border-radius: 8px;
+  border: 1px solid #9dcff230;
+  background: #040a12d9;
+  box-shadow: inset 0 1px 0 #a5ddff18, 0 0 24px #1b7ec516;
+  overflow: hidden;
+}
+
+.vm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #9dcff21c;
+}
+
+.vm-badge {
+  font: 9px var(--font-mono);
+  letter-spacing: 1.6px;
+  color: var(--ice);
+}
+
+.vm-telemetry {
+  font: 9px var(--font-mono);
+  letter-spacing: 1.2px;
+  color: #9bb4c9;
+}
+
+.vm-stage-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #03070e;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.vm-stage-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: filter 0.25s ease;
+}
+
+.vm-stage-btn:hover img {
+  filter: brightness(1.06);
+}
+
+.vm-zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #a5ddff44;
+  background: #050d17cc;
+  color: #d7eeff;
+  font: 9px var(--font-mono);
+  letter-spacing: 1.4px;
+  backdrop-filter: blur(8px);
+}
+
+.vm-caption {
+  margin: 0;
+  padding: 7px 10px;
+  border-top: 1px solid #9dcff21a;
+  font: 10px/1.45 var(--font-mono);
+  color: #88a2b9;
+}
+
+.vm-dialog {
+  width: min(94vw, 1120px);
+  max-width: none;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid #a5ddff55;
+  background: linear-gradient(150deg, #0d1825f5, #04080ffa);
+  color: var(--ink);
+  box-shadow: 0 30px 90px #000d, 0 0 50px #2b8fe026;
+}
+
+.vm-dialog::backdrop {
+  background: #02050ad9;
+  backdrop-filter: blur(10px);
+}
+
+.vm-dialog-inner {
+  display: grid;
+}
+
+.vm-dialog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #9dcff226;
+  font: 10px var(--font-mono);
+  letter-spacing: 1.6px;
+  color: var(--ice);
+}
+
+.vm-dialog-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #03070e;
+  display: grid;
+  place-items: center;
+}
+
+.vm-dialog-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* ===========================
    SUBPAGES (/setup/, /configs/)
    =========================== */
@@ -1129,28 +1255,62 @@ input:focus-visible {
 
 .gear-media {
   position: relative;
-  height: 112px;
-  border-radius: 8px;
-  border: 1px solid #9dcff220;
+  height: 184px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid #9dcff228;
   background:
-    radial-gradient(circle at 50% 45%, #16365355, #050b13d9 78%);
+    radial-gradient(ellipse at 50% 48%, #216fae3d, #0a1828cc 56%, #050a12ee 100%);
+  box-shadow:
+    inset 0 1px 0 #a5ddff1f,
+    inset 0 0 28px #1e77c91a;
   display: grid;
   place-items: center;
   overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gear-card:hover .gear-media {
+  border-color: #a5ddff55;
+  box-shadow:
+    inset 0 1px 0 #a5ddff33,
+    inset 0 0 36px #3a9ef02e;
 }
 
 .gear-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+  filter:
+    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 14px rgba(81, 171, 255, 0.22));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+.gear-card:hover .gear-media img {
+  transform: scale(1.04);
+  filter:
+    drop-shadow(0 14px 22px rgba(0, 0, 0, 0.8))
+    drop-shadow(0 0 20px rgba(105, 192, 255, 0.34));
+}
+
+.gear-media img[hidden],
+.gear-placeholder[hidden] {
+  display: none;
 }
 
 .gear-placeholder {
   display: grid;
   justify-items: center;
-  gap: 7px;
+  gap: 8px;
   color: #7ca3c4;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.gear-card:hover .gear-placeholder {
+  transform: scale(1.04);
+  color: #a5ddff;
 }
 
 .gear-placeholder svg {

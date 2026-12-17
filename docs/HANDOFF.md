@@ -1,47 +1,26 @@
-# HANDOFF — v0.4.1 (Gaming Setup & Competitive Profile — Ready for Review)
+# HANDOFF — v0.4.1 Final Release
 
-## Public Deployment Baseline
+## Release State
 
-- **Live URL:** `https://0xhrc.github.io/` (v0.4.0 deployed at `c8be8c4`)
+- **Production URL:** `https://0xhrc.github.io/`
 - **Repository:** `https://github.com/0xhrc/0xhrc.github.io` (`main`)
-- **Local Identity:** `0xHRC <370348892+0xhrc@users.noreply.github.com>` (isolated local GCM config; global Git config and personal `gh` CLI untouched).
+- **Author & Auth Isolation:** `0xHRC <370348892+0xhrc@users.noreply.github.com>` via local Git Credential Manager (`credential.useHttpPath=true`, local `manager` helper override). Global Git config and personal `gh` CLI remain untouched.
 
-## Delivered in Local Commit v0.4.1 (Awaiting Review Before Push)
+## Delivered in v0.4.1
 
-### 1. Gaming Setup (`/setup/`) — Owner-Approved Hardware (`src/config/setup.ts`)
-- **Gaming Peripherals (7 cards):**
-  - Primary Monitor: MSI `MAG 276CXF` (`1920×1080`, `280 Hz`, `27" Rapid VA`)
-  - Secondary Monitor: Samsung `Odyssey G5` (`2560×1440`, `165 Hz`)
-  - Mouse: Logitech `G502 HERO` (`400 DPI`, `HERO 25K Sensor`)
-  - Primary Keyboard: Redragon `Kumara Pro`
-  - Secondary Keypad: SayoDevice `O3C`
-  - Headset: Havit `H2002D`
-  - Mousepad: HyperX `Pulsefire Mat XL` (`HMPM1-XL`, `4Z7X5AA`, `900×420×3 mm`, verified official HyperX specs)
-- **PC Specifications (8 cards; PSU omitted as unreported):**
-  - CPU: AMD `Ryzen 7 5700G` (`8 Cores / 16 Threads`)
-  - GPU: AMD `Radeon RX 7600` (`8 GB GDDR6 VRAM`)
-  - Motherboard: ASUS `PRIME B450M-GAMING` (exact variant noted as pending confirmation)
-  - RAM: Corsair `Vengeance LPX 32 GB` (`2×16 GB`, `DDR4 3200 MHz`, `CMK32GX4M2E3200C16`)
-  - Primary SSD: Kingston `NV3 NVMe 1 TB`
-  - Secondary SSD: Kingston `A400 SATA 240 GB`
-  - Cooling: Rise Mode `Gamer Black RGB 240 mm`
-  - Case: T-Dagger `Cube White Mid Tower` (`T-TGC305W`)
-- **UI refinements:** Added `keypad` and `case` icons, verified official manufacturer product links, removed all dev/placeholder strings (`EDITABLE VIA`, `OFFICIAL / AFFILIATE SLOTS`, `IMAGE SLOT`), kept optional affiliate fields prepared in schema (`affiliateUrl: null`, hidden in UI).
+- **HERETIC Rebranding:** Removed active `FALLEN ANGEL` nomenclature across titles, entry overlay, eyebrow, SEO/OG metadata, `README.md`, `AGENTS.md`, `docs/MUSIC-LIBRARY.md`, and `package.json`. Renamed `FallenAngelScene.astro` → `HereticScene.astro` with `transition:persist="heretic-*"` while preserving the exact visual design and untouched local v0.2 backup (`heretic-fallen-angel/`, gitignored).
+- **New Profile Avatar & Brand Assets:** Integrated owner-provided `512×512` `public/assets/avatar.png` (circular framing preserved on Home, zero text overlay), generated coherent metadata-free `public/favicon.png` (64×64) and `public/og-image.png` (1200×630).
+- **Competitive Settings (`/configs/`) & Viewmodel Preview:**
+  - Real CS2 telemetry (`1920×1080`, `16:9`, `280 Hz`, `Fullscreen`, `400 DPI`, `1.75` sensitivity, `700 eDPI`, Zoom `1`), SVG crosshair preview (`CrosshairPreview.astro`), 12 verified graphics settings (omitting unconfirmed NVIDIA Reflex on AMD RX 7600), and hidden unknown Launch Options.
+  - Integrated owner-provided `public/assets/configs/viewmodel.webp` (`1672×941`, `16:9`, `object-fit: contain`) inside the Viewmodel card below the console commands with discreet `FOV 68 · X -0.5 · Y 2 · Z -1` readout, `ILLUSTRATIVE PREVIEW` label, and zero-dependency native `<dialog>` enlarged lightbox.
+  - Sanitized CFG download remains disabled (`CFG PENDING APPROVAL`) pending explicit owner approval.
+- **Gaming Setup (`/setup/`) — 15 Exact Confirmed SKUs:**
+  - All 15 items populated with confirmed models, SKUs, specs, and official manufacturer links (including `ASUS PRIME B450M-GAMING II`, `XFX AMD Radeon RX 7600 RX-76PMBABFY`, `HyperX Pulsefire Mat XL HMPM1-XL / 4Z7X5AA`, `Samsung Odyssey G5 LS32CG552ELMZD`, `Redragon Kumara Pro K552RGB-BRS-B`, `SayoDevice O3C White`, `Havit HV-H2002D Black`, `Rise Mode RM-WCB-02-RGB`, `T-Dagger T-TGC305W`).
+  - **Asset Permissions Enforcement:** Completed single objective permissions review (`.local/asset-permissions-review.json`). All 15 third-party hardware WebPs (10 `Permission pending` manufacturer DAM renders + 5 `Restricted` retailer/marketplace renders, including the owner's manually retouched `headset.webp` preserved byte-for-byte) are frozen in gitignored `.local/hardware-frozen/` and excluded from Git and `dist/`. Public `/setup/` uses clean HERETIC SVG icons until reuse permission is confirmed or own photos are supplied.
+- **Public Profile Refinements:** Added GitHub (`https://github.com/0xhrc`) to social icons, removed all internal dev labels (`SCHEMA READY`, `EDITABLE VIA`, `OFFICIAL / AFFILIATE SLOTS`), preserved Heretic Studio (`COMING SOON`), and added minimizable/restorable subpage docked music player with uninterrupted audio continuity.
 
-### 2. Competitive Settings (`/configs/`) — Local Preview Ready (`src/config/configs.ts`)
-- **Core telemetry:** `1920×1080`, `16:9`, `280 Hz`, `Fullscreen`, `400 DPI`, `1.75` sensitivity, `700 eDPI` (auto-calculated), Zoom Sensitivity `1`.
-- **Crosshair & Viewmodel:** Imported from sanitized local config (`CrosshairPreview.astro` renders live SVG preview from collected parameters with `DARK / DUST / BRIGHT` backdrops; `cl_crosshairgap` and share code not invented and explicitly disclosed).
-- **Graphics Settings:** 12 verified settings displayed; `NVIDIA Reflex Low Latency` omitted/null pending confirmation on AMD RX 7600; unknown Launch Options hidden.
-- **CFG Download:** Prepared in schema (`0xhrc-cs2.cfg`), kept unavailable (`CFG PENDING APPROVAL`) until owner approval.
+## Pending Next Steps
 
-### 3. Public Profile Refinements
-- Added **GitHub** (`https://github.com/0xhrc`) to Home social icons (7-column desktop / 4-column mobile grid) while preserving Heretic Studio (`COMING SOON`).
-- Removed `STATUS: SCHEMA READY` and internal dev labels across all pages.
-- Added **Minimize / Restore** toggle to the subpage docked music player (persisted via `localStorage` key `0xhrc_player_minimized_v1`) with continuous uninterrupted audio playback across `/`, `/setup/`, and `/configs/`.
-
-## Pending Actions (Awaiting Owner Approval)
-
-1. **Review local preview (`http://localhost:4321/`)** and approve pushing v0.4.1 to `origin/main` (`https://0xhrc.github.io/`).
-2. **Optional CFG publication:** Approve copying sanitized `.local/cs2-public-draft.cfg` to `public/configs/0xhrc-cs2.cfg` and setting `cfgDownload.reviewed = true`.
-3. **Optional hardware details:** Confirm exact ASUS `PRIME B450M-GAMING` variant, optional authorized product photos, and future Amazon Associates links when ready.
-4. **GitHub Pages Source setting (one-time):** Confirm `Settings → Pages → Source` is set to `GitHub Actions` to disable the legacy Jekyll build job.
+1. **Owner final release approval:** Push `feat: finalize Heretic Identity v0.4.1` to `origin/main`, verify GitHub Actions + live `https://0xhrc.github.io/`, and create annotated/lightweight tag `v0.4.1`.
+2. **Hardware photography / permissions:** Replace SVG fallbacks in `public/assets/hardware/` only with own photography or explicitly authorized manufacturer press-kit assets.
+3. **Optional CFG download & monetization:** Publish reviewed `0xhrc-cs2.cfg` and Amazon Associates links in a subsequent phase when authorized.

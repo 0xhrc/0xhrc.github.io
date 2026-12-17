@@ -25,7 +25,7 @@ export interface SetupItem {
   model: string | null;
   /** Verified technical specifications list. */
   specs: string[];
-  /** Relative path under /public when authorized product art is provided, or null for icon fallback. */
+  /** Relative path under /public (single optimized transparent WebP), or null for SVG fallback. */
   image: string | null;
   /** Optional custom alt text for product image. */
   imageAlt?: string | null;
@@ -62,8 +62,9 @@ export const SETUP_SECTIONS: SetupSectionMeta[] = [
 ];
 
 /**
- * Owner-verified hardware inventory (v0.4.1).
- * Unreported items (such as PSU) remain omitted; affiliate links remain null until real links exist.
+ * Owner-verified hardware inventory with exact confirmed SKUs (15 items).
+ * Third-party product photos are frozen locally in .local/hardware-frozen/ pending
+ * reuse authorization or owner photography; public build renders SVG fallbacks safely.
  */
 export const SETUP_ITEMS: SetupItem[] = [
   // Gaming Peripherals
@@ -87,8 +88,8 @@ export const SETUP_ITEMS: SetupItem[] = [
     group: 'peripherals',
     icon: 'monitor',
     brand: 'Samsung',
-    model: 'Samsung Odyssey G5',
-    specs: ['2560×1440', '165 Hz'],
+    model: 'Samsung Odyssey G5 32" Curved',
+    specs: ['LS32CG552ELMZD', '2560×1440 QHD', '165 Hz', 'HDR10 · FreeSync'],
     image: null,
     officialUrl: 'https://www.samsung.com/us/monitors/gaming/',
     officialLabel: 'Samsung',
@@ -116,7 +117,7 @@ export const SETUP_ITEMS: SetupItem[] = [
     icon: 'keyboard',
     brand: 'Redragon',
     model: 'Redragon Kumara Pro',
-    specs: ['TKL Layout', 'Mechanical'],
+    specs: ['K552RGB-BRS-B', 'Brown Switch · ABNT2', 'Wireless · Bluetooth', 'RGB · Black'],
     image: null,
     officialUrl: 'https://www.redragon.com.br/',
     officialLabel: 'Redragon',
@@ -129,8 +130,8 @@ export const SETUP_ITEMS: SetupItem[] = [
     group: 'peripherals',
     icon: 'keypad',
     brand: 'SayoDevice',
-    model: 'SayoDevice O3C',
-    specs: ['3-Key Hall Effect Keypad'],
+    model: 'SayoDevice O3C White',
+    specs: ['3-Key Hall Effect', 'OLED Display', 'Rotary Knob', 'RGB · White'],
     image: null,
     officialUrl: null,
     affiliateUrl: null,
@@ -142,8 +143,8 @@ export const SETUP_ITEMS: SetupItem[] = [
     group: 'peripherals',
     icon: 'headset',
     brand: 'Havit',
-    model: 'Havit H2002D',
-    specs: ['53 mm Drivers', '3.5 mm Analog'],
+    model: 'Havit HV-H2002D Black',
+    specs: ['53 mm Drivers', '3.5 mm Analog', 'Black'],
     image: null,
     officialUrl: 'https://havitsmart.com/products/havit-gaming-headphones-h2002d-3-5mm',
     officialLabel: 'Havit',
@@ -157,7 +158,7 @@ export const SETUP_ITEMS: SetupItem[] = [
     icon: 'mousepad',
     brand: 'HyperX',
     model: 'HyperX Pulsefire Mat XL',
-    specs: ['Model: HMPM1-XL', 'PN: 4Z7X5AA', '900×420×3 mm', 'Cloth · Stitched Edges'],
+    specs: ['HMPM1-XL', 'PN: 4Z7X5AA', '900×420×3 mm', 'Cloth · Stitched Edges'],
     image: null,
     officialUrl: 'https://row.hyperx.com/collections/mouse-pads/products/hyperx-pulsefire-mat-cloth-gaming-mouse-pad',
     officialLabel: 'HyperX',
@@ -185,12 +186,12 @@ export const SETUP_ITEMS: SetupItem[] = [
     category: 'GPU',
     group: 'pc',
     icon: 'gpu',
-    brand: 'AMD',
-    model: 'AMD Radeon RX 7600',
-    specs: ['8 GB GDDR6 VRAM', 'RDNA 3'],
+    brand: 'XFX',
+    model: 'XFX AMD Radeon RX 7600',
+    specs: ['RX-76PMBABFY', '8 GB GDDR6', 'RDNA 3'],
     image: null,
     officialUrl: 'https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html',
-    officialLabel: 'AMD',
+    officialLabel: 'AMD RX 7600',
     affiliateUrl: null,
     notes: null,
   },
@@ -200,13 +201,13 @@ export const SETUP_ITEMS: SetupItem[] = [
     group: 'pc',
     icon: 'motherboard',
     brand: 'ASUS',
-    model: 'ASUS PRIME B450M-GAMING',
+    model: 'ASUS PRIME B450M-GAMING II',
     specs: ['AM4 · B450 Chipset', 'Micro-ATX'],
     image: null,
-    officialUrl: 'https://www.asus.com/motherboards-components/motherboards/prime/',
+    officialUrl: 'https://www.asus.com/br/motherboards-components/motherboards/prime/prime-b450m-gaming-ii/',
     officialLabel: 'ASUS',
     affiliateUrl: null,
-    notes: 'Exact board revision/variant pending confirmation.',
+    notes: null,
   },
   {
     id: 'ram',
@@ -214,8 +215,8 @@ export const SETUP_ITEMS: SetupItem[] = [
     group: 'pc',
     icon: 'ram',
     brand: 'Corsair',
-    model: 'Corsair Vengeance LPX 32 GB',
-    specs: ['2×16 GB', 'DDR4 3200 MHz', 'CMK32GX4M2E3200C16'],
+    model: 'Corsair Vengeance LPX Black 32 GB',
+    specs: ['CMK32GX4M2E3200C16', '2×16 GB', 'DDR4 3200 MHz CL16'],
     image: null,
     officialUrl: 'https://www.corsair.com/us/en/p/memory/cmk32gx4m2e3200c16/vengeance-lpx-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk32gx4m2e3200c16',
     officialLabel: 'Corsair',
@@ -228,8 +229,8 @@ export const SETUP_ITEMS: SetupItem[] = [
     group: 'pc',
     icon: 'storage',
     brand: 'Kingston',
-    model: 'Kingston NV3 NVMe 1 TB',
-    specs: ['1 TB', 'M.2 NVMe PCIe 4.0'],
+    model: 'Kingston NV3 1 TB',
+    specs: ['SNV3S/1000G', '1 TB', 'M.2 NVMe PCIe 4.0'],
     image: null,
     officialUrl: 'https://www.kingston.com/en/ssd/nv3-pcie-4-0-nvme-ssd',
     officialLabel: 'Kingston',
@@ -242,7 +243,7 @@ export const SETUP_ITEMS: SetupItem[] = [
     group: 'pc',
     icon: 'storage',
     brand: 'Kingston',
-    model: 'Kingston A400 SATA 240 GB',
+    model: 'Kingston A400 240 GB',
     specs: ['240 GB', 'SATA III'],
     image: null,
     officialUrl: 'https://www.kingston.com/en/ssd/a400-solid-state-drive',
@@ -257,7 +258,7 @@ export const SETUP_ITEMS: SetupItem[] = [
     icon: 'cooling',
     brand: 'Rise Mode',
     model: 'Rise Mode Gamer Black RGB 240 mm',
-    specs: ['240 mm AIO Liquid Cooler', 'RGB'],
+    specs: ['RM-WCB-02-RGB', '240 mm AIO', 'RGB'],
     image: null,
     officialUrl: 'https://risemode.com/water-cooler',
     officialLabel: 'Rise Mode',
@@ -270,8 +271,8 @@ export const SETUP_ITEMS: SetupItem[] = [
     group: 'pc',
     icon: 'case',
     brand: 'T-Dagger',
-    model: 'T-Dagger Cube White Mid Tower',
-    specs: ['Model: T-TGC305W', 'Mid Tower · White'],
+    model: 'T-Dagger Cube White',
+    specs: ['T-TGC305W', 'Mid Tower', 'White'],
     image: null,
     officialUrl: 'https://www.t-dagger.com/products/t-dagger-t-tgc305w-gaming-case-cube-w',
     officialLabel: 'T-Dagger',

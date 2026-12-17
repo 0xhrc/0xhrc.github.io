@@ -27,8 +27,9 @@ public/private/
 public/assets/private/
 public/audio/private/
 
-# Redundant local baselines & backups (preserved locally, excluded from public repo)
+# Redundant local baselines & staging drops (preserved locally, excluded from public repo)
 heretic-fallen-angel/
+heretic-v041-assets/
 backups/
 *.bak
 *.backup

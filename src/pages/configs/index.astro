@@ -129,7 +129,66 @@ const headerSummary = [
               COPY
             </button>
           </div>
+
           <pre class="code-block">{cfg.viewmodel.commands}</pre>
+
+          {cfg.viewmodel.previewImage && (
+            <div class="vm-preview">
+              <div class="vm-bar">
+                <span class="vm-badge">ILLUSTRATIVE PREVIEW</span>
+                {cfg.viewmodel.params && (
+                  <span class="vm-telemetry">
+                    FOV {cfg.viewmodel.params.fov} · X {cfg.viewmodel.params.offsetX} · Y {cfg.viewmodel.params.offsetY} · Z {cfg.viewmodel.params.offsetZ}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                class="vm-stage-btn"
+                data-vm-open
+                aria-label="Open enlarged viewmodel preview"
+              >
+                <img
+                  src={withBase(cfg.viewmodel.previewImage)}
+                  alt="Counter-Strike 2 viewmodel illustrative preview (FOV 68, X -0.5, Y 2, Z -1)"
+                  width="1672"
+                  height="941"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="vm-zoom-hint" aria-hidden="true">EXPAND ⤢</span>
+              </button>
+
+              <p class="vm-caption">
+                Artistically enhanced illustrative preview preserving in-game framing (16:9).
+              </p>
+
+              <dialog class="vm-dialog" data-vm-dialog aria-label="Enlarged viewmodel preview">
+                <div class="vm-dialog-inner">
+                  <div class="vm-dialog-head">
+                    <span>
+                      VIEWMODEL · ILLUSTRATIVE PREVIEW
+                      {cfg.viewmodel.params &&
+                        ` · FOV ${cfg.viewmodel.params.fov} · X ${cfg.viewmodel.params.offsetX} · Y ${cfg.viewmodel.params.offsetY} · Z ${cfg.viewmodel.params.offsetZ}`}
+                    </span>
+                    <button type="button" class="copy-btn" data-vm-close aria-label="Close enlarged preview">
+                      CLOSE ✕
+                    </button>
+                  </div>
+                  <div class="vm-dialog-stage">
+                    <img
+                      src={withBase(cfg.viewmodel.previewImage)}
+                      alt="Counter-Strike 2 viewmodel enlarged illustrative preview"
+                      width="1672"
+                      height="941"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              </dialog>
+            </div>
+          )}
         </article>
       )}
 
@@ -211,7 +270,29 @@ const headerSummary = [
       });
     }
 
-    document.addEventListener('astro:page-load', bindCopyButtons);
+    function bindViewmodelLightbox() {
+      const openBtn = document.querySelector<HTMLButtonElement>('[data-vm-open]');
+      const dialog = document.querySelector<HTMLDialogElement>('[data-vm-dialog]');
+      const closeBtn = document.querySelector<HTMLButtonElement>('[data-vm-close]');
+      if (!openBtn || !dialog || openBtn.dataset.bound) return;
+      openBtn.dataset.bound = '1';
+
+      openBtn.addEventListener('click', () => {
+        if (!dialog.open) dialog.showModal();
+      });
+      closeBtn?.addEventListener('click', () => {
+        if (dialog.open) dialog.close();
+      });
+      dialog.addEventListener('click', (ev) => {
+        if (ev.target === dialog) dialog.close();
+      });
+    }
+
+    document.addEventListener('astro:page-load', () => {
+      bindCopyButtons();
+      bindViewmodelLightbox();
+    });
     bindCopyButtons();
+    bindViewmodelLightbox();
   </script>
 </BaseLayout>

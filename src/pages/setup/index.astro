@@ -71,19 +71,21 @@ const pcCount = visibleItems.filter((item) => item.group === 'pc').length;
               return (
                 <article class="gear-card">
                   <div class="gear-media">
-                    {item.image ? (
+                    {item.image && (
                       <img
                         src={withBase(item.image)}
                         alt={item.imageAlt ?? `${item.category} — ${item.model}`}
+                        width="1200"
+                        height="800"
                         loading="lazy"
                         decoding="async"
+                        data-hardware-img
                       />
-                    ) : (
-                      <div class="gear-placeholder">
-                        <SetupIcon id={item.icon} />
-                        <span>{item.brand.toUpperCase()}</span>
-                      </div>
                     )}
+                    <div class="gear-placeholder" data-hardware-fallback hidden={Boolean(item.image)}>
+                      <SetupIcon id={item.icon} />
+                      <span>{item.brand.toUpperCase()}</span>
+                    </div>
                   </div>
 
                   <div class="gear-top">
@@ -162,7 +164,27 @@ const pcCount = visibleItems.filter((item) => item.group === 'pc').length;
       });
     }
 
-    document.addEventListener('astro:page-load', bindSetupFilters);
+    function bindHardwareImageFallbacks() {
+      document.querySelectorAll<HTMLImageElement>('[data-hardware-img]').forEach((img) => {
+        if (img.dataset.bound) return;
+        img.dataset.bound = '1';
+        const showFallback = () => {
+          img.hidden = true;
+          const fb = img.parentElement?.querySelector<HTMLElement>('[data-hardware-fallback]');
+          if (fb) fb.hidden = false;
+        };
+        img.addEventListener('error', showFallback);
+        if (img.complete && img.naturalWidth === 0) {
+          showFallback();
+        }
+      });
+    }
+
+    document.addEventListener('astro:page-load', () => {
+      bindSetupFilters();
+      bindHardwareImageFallbacks();
+    });
     bindSetupFilters();
+    bindHardwareImageFallbacks();
   </script>
 </BaseLayout>

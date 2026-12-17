@@ -1,6 +1,6 @@
 # Music Library Guide — Heretic Identity
 
-`public/audio/` holds static MP3 tracks served directly by the persistent Fallen Angel music player.
+`public/audio/` holds static MP3 tracks served directly by the persistent HERETIC music player.
 
 ## Folder Layout
 

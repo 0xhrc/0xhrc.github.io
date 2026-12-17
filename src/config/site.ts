@@ -1,24 +1,24 @@
 export const SITE = {
   brand: 'HERETIC',
   handle: '0xHRC',
-  title: '0xHRC — Fallen Angel',
+  title: '0xHRC — HERETIC',
   role: 'FPS HERETIC',
-  eyebrow: 'DIGITAL IDENTITY / FALLEN ANGEL',
+  eyebrow: 'DIGITAL IDENTITY / HERETIC',
   subtitle: 'Counter-Strike 2 · Fragmovies · Live Streams',
   mottoPrimary: 'Consensus is not truth.',
   mottoSecondary: 'Question everything. Demand evidence.',
   footerBadge: '⚚ EVIDENCE OVER ASSUMPTIONS',
   footerLine: 'BRAZIL / 0xHRC / DIGITAL IDENTITY',
   description:
-    '0xHRC — FPS Heretic. Counter-Strike 2, fragmovies, live streams, competitive settings and gaming setup.',
+    '0xHRC — HERETIC Identity. Counter-Strike 2, fragmovies, live streams, competitive settings and gaming setup.',
   locale: 'en_US',
   themeColor: '#050a13',
-  version: '0.3.0',
+  version: '0.4.1',
 } as const;
 
 export const ENTRY_OVERLAY = {
   ornament: '☾ ────── ◈ ────── ☼',
-  title: 'FALLEN ANGEL',
+  title: 'HERETIC',
   subtitle: 'Enter the Heretic realm.',
   enterWithSound: 'Enter with sound',
   enterSilently: 'Continue silently',

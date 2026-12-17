@@ -3,7 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { PLAYLIST } from '../config/playlist';
 import { SITE, withBase } from '../config/site';
-import FallenAngelScene from '../components/FallenAngelScene.astro';
+import HereticScene from '../components/HereticScene.astro';
 import TopBar from '../components/TopBar.astro';
 import EntryOverlay from '../components/EntryOverlay.astro';
 import MusicPlayer from '../components/MusicPlayer.astro';
@@ -44,7 +44,9 @@ const resolvedPlaylist = PLAYLIST.map((track) => ({
     <meta name="theme-color" content={SITE.themeColor} />
     <title>{title}</title>
 
+    <link rel="icon" type="image/png" sizes="64x64" href={withBase('favicon.png')} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('assets/avatar.png')} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph -->
@@ -69,7 +71,7 @@ const resolvedPlaylist = PLAYLIST.map((track) => ({
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <FallenAngelScene />
+    <HereticScene />
 
     <TopBar activeRoute={activeRoute} />
 

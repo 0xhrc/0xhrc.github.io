@@ -1,6 +1,6 @@
-# Heretic Identity — 0xHRC (v0.4.0)
+# Heretic Identity — 0xHRC (v0.4.1)
 
-Digital Identity Platform for **0xHRC** (`https://0xhrc.github.io`) built with **Astro + TypeScript**, preserving the **Fallen Angel** dark-cinematic baseline while expanding into a modular multi-page static site prepared for GitHub Pages.
+Digital Identity Platform for **0xHRC** (`https://0xhrc.github.io`) built with **Astro + TypeScript**, delivering the **HERETIC** dark-cinematic visual system as a modular multi-page static site on GitHub Pages.
 
 ## Structure
 
@@ -11,7 +11,7 @@ Digital Identity Platform for **0xHRC** (`https://0xhrc.github.io`) built with *
   - `playlist.ts` — Configurable MP3 playlist.
   - `setup.ts` — Gaming peripherals and PC hardware schema (no invented models or affiliate links).
   - `configs.ts` — Counter-Strike 2 competitive settings schema and auto-calculated eDPI.
-- `src/components/` — `FallenAngelScene`, `TopBar`, `EntryOverlay`, `MusicPlayer`, `SocialIcon`, `SetupIcon`.
+- `src/components/` — `HereticScene`, `TopBar`, `EntryOverlay`, `MusicPlayer`, `SocialIcon`, `SetupIcon`, `CrosshairPreview`.
 - `src/scripts/audio-engine.ts` — Persistent audio controller, localStorage preferences, and Web Audio API frequency visualizer.
 - `public/` — Sanitized static assets (`assets/avatar.png`, `audio/ambient-demo.mp3`, `favicon.svg`, `og-image.png`, `.nojekyll`, `robots.txt`).
 - `.github/workflows/deploy.yml` — Static GitHub Pages build & deploy workflow.
